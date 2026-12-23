@@ -1,4 +1,4 @@
-import { AvatarWithStatus } from './AvatarWithStatus'
+import { AvatarWithStatus } from '../AvatarWithStatus'
 import type { UserStatus } from '@/types/user'
 import { cn } from '@/utils/cn'
 
