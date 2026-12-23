@@ -4,6 +4,8 @@ export const APP_NAME = 'Chat'
 // Khóa lưu trong localStorage
 export const STORAGE_KEYS = {
   theme: 'chat.theme',
+  authUser: 'chat.authUser',
+  deviceId: 'chat.deviceId',
 } as const
 
 // Các giá trị theme được hỗ trợ

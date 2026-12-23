@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { ChatTopbar, ConversationList, EmptyChatState, MessageComposer, MessageList, SideMenu } from '@/components/organisms'
+import { ChatTopbar, ConversationList, EmptyChatState, MessageComposer, MessageList, SettingsPanel, SideMenu } from '@/components/organisms'
 import { PinnedBar } from '@/components/molecules'
+import { useAuth } from '@/hooks/useAuth'
 import { useTheme } from '@/hooks/useTheme'
 import { MainLayout } from '@/layouts'
 import { MOCK_CONVERSATIONS } from '@/mocks/conversations'
@@ -17,6 +18,7 @@ function getCurrentTime(): string {
 // Trang chat chính: ghép side menu, danh sách hội thoại và khung chat với dữ liệu giả
 export function ChatPage() {
   const { theme, toggleTheme } = useTheme()
+  const { user, logout } = useAuth()
   const [activeTab, setActiveTab] = useState<SideMenuTab>('chats')
   const [activeId, setActiveId] = useState<string>()
   const [messagesByConversation, setMessagesByConversation] = useState(MOCK_MESSAGES)
@@ -31,17 +33,20 @@ export function ChatPage() {
     setMessagesByConversation((current) => ({ ...current, [activeId]: [...(current[activeId] ?? []), message] }))
   }
 
-  const panel =
-    activeTab === 'chats' ? (
-      <ConversationList conversations={MOCK_CONVERSATIONS} activeId={activeId} onSelect={setActiveId} />
-    ) : (
-      <p className="p-6 text-sm text-text">Mục này sẽ được xây dựng ở bước sau.</p>
-    )
+  // Chọn nội dung cột giữa theo tab đang mở
+  const renderPanel = () => {
+    if (activeTab === 'chats') return <ConversationList conversations={MOCK_CONVERSATIONS} activeId={activeId} onSelect={setActiveId} />
+    if (activeTab === 'settings') return <SettingsPanel />
+    return <p className="p-6 text-sm text-text">Mục này sẽ được xây dựng ở bước sau.</p>
+  }
+
+  // ProtectedRoute đã chặn người chưa đăng nhập, dòng này chỉ để thu hẹp kiểu dữ liệu
+  if (!user) return null
 
   return (
     <MainLayout
-      sidebar={<SideMenu activeTab={activeTab} onTabChange={setActiveTab} theme={theme} onToggleTheme={toggleTheme} user={MOCK_CURRENT_USER} />}
-      panel={panel}
+      sidebar={<SideMenu activeTab={activeTab} onTabChange={setActiveTab} theme={theme} onToggleTheme={toggleTheme} user={user} onLogout={logout} />}
+      panel={renderPanel()}
     >
       {activeConversation ? (
         <div className="flex h-full flex-col">

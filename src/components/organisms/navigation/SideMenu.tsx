@@ -1,7 +1,7 @@
 import { Bookmark, CircleUser, Contact, MessagesSquare, Moon, PhoneCall, Settings, Sun } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { Avatar, Logo } from '@/components/atoms'
-import { NavIconButton } from '@/components/molecules'
+import { Logo } from '@/components/atoms'
+import { NavIconButton, UserMenu } from '@/components/molecules'
 import type { SideMenuTab } from '@/types/navigation'
 import type { Theme } from '@/types/theme'
 import type { User } from '@/types/user'
@@ -12,6 +12,7 @@ interface SideMenuProps {
   theme: Theme
   onToggleTheme: () => void
   user: User
+  onLogout: () => void
 }
 
 interface TabConfig {
@@ -32,7 +33,7 @@ const TABS: TabConfig[] = [
 ]
 
 // Thanh điều hướng dọc bên trái: logo, các tab, nút đổi theme và avatar người dùng
-export function SideMenu({ activeTab, onTabChange, theme, onToggleTheme, user }: SideMenuProps) {
+export function SideMenu({ activeTab, onTabChange, theme, onToggleTheme, user, onLogout }: SideMenuProps) {
   const isDark = theme === 'dark'
 
   return (
@@ -49,7 +50,7 @@ export function SideMenu({ activeTab, onTabChange, theme, onToggleTheme, user }:
           label={isDark ? 'Chế độ sáng' : 'Chế độ tối'}
           onClick={onToggleTheme}
         />
-        <Avatar name={user.name} src={user.avatarUrl} size="sm" />
+        <UserMenu user={user} onLogout={onLogout} />
       </div>
     </nav>
   )

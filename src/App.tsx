@@ -1,9 +1,15 @@
-import { ChatPage } from '@/pages/ChatPage'
-import { PreviewPage } from '@/pages/PreviewPage'
+import { BrowserRouter } from 'react-router-dom'
+import { AuthProvider } from '@/providers'
+import { AppRoutes } from '@/routes'
 
-// Gốc ứng dụng: mặc định là trang chat, thêm #preview vào địa chỉ để xem bộ component
 function App() {
-  return window.location.hash === '#preview' ? <PreviewPage /> : <ChatPage />
+  return (
+    <AuthProvider>
+      <BrowserRouter>
+        <AppRoutes />
+      </BrowserRouter>
+    </AuthProvider>
+  )
 }
 
 export default App
