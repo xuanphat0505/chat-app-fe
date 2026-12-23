@@ -1,0 +1,105 @@
+/* Thứ tự layer: antd nằm giữa base và components để utility của Tailwind luôn thắng antd */
+@layer theme, base, antd, components, utilities;
+
+@import "tailwindcss";
+
+/* Dark mode bật bằng class "dark" trên thẻ html */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Token màu light theme, lấy từ design.md */
+:root {
+  --primary: #4eac6d;
+  --primary-hover: #42925d;
+  --primary-active: #3e8a57;
+  --primary-subtle: #dceee2;
+  --secondary: #797c8c;
+  --success: #06d6a0;
+  --info: #50a5f1;
+  --warning: #ffd166;
+  --danger: #ef476f;
+  --offline: #adb5bd;
+  --warning-subtle: #fff6e0;
+  --warning-text: #997d3d;
+
+  --body-bg: #f2f2f2;
+  --surface: #ffffff;
+  --panel-bg: #ffffff;
+  --input-bg: #ffffff;
+  --modal-bg: #ffffff;
+  --body-text: #495057;
+  --emphasis: #000000;
+  --border: #eaeaf1;
+  --bubble-in: #ffffff;
+  --bubble-out: rgb(78 172 109 / 0.23);
+
+  --sidebar-bg: #2e2e2e;
+  --sidebar-item: #878a92;
+
+  --shadow-card: 0 2px 4px rgb(15 34 58 / 0.12);
+}
+
+/* Token màu dark theme, lấy từ design.md */
+.dark {
+  --primary-subtle: #1f452c;
+
+  --body-bg: #2e2e2e;
+  --surface: #333333;
+  --panel-bg: #262626;
+  --input-bg: #333333;
+  --modal-bg: #262626;
+  --body-text: #adb5bd;
+  --emphasis: #ffffff;
+  --border: #333333;
+  --bubble-in: #383838;
+}
+
+/* Đăng ký token thành utility của Tailwind: bg-primary, text-body, border-line... */
+@theme inline {
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-active: var(--primary-active);
+  --color-primary-subtle: var(--primary-subtle);
+  --color-secondary: var(--secondary);
+  --color-success: var(--success);
+  --color-info: var(--info);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-offline: var(--offline);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-warning-text: var(--warning-text);
+
+  --color-body: var(--body-bg);
+  --color-surface: var(--surface);
+  --color-panel: var(--panel-bg);
+  --color-field: var(--input-bg);
+  --color-modal: var(--modal-bg);
+  --color-text: var(--body-text);
+  --color-emphasis: var(--emphasis);
+  --color-line: var(--border);
+  --color-bubble-in: var(--bubble-in);
+  --color-bubble-out: var(--bubble-out);
+  --color-sidebar: var(--sidebar-bg);
+  --color-sidebar-item: var(--sidebar-item);
+
+  --radius-sm: 3.2px;
+  --radius-md: 4px;
+  --radius-lg: 6.4px;
+  --radius-xl: 16px;
+
+  --shadow-card: var(--shadow-card);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    background-color: var(--color-body);
+    color: var(--color-text);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+}
