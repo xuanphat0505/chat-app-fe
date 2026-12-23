@@ -1,10 +1,22 @@
+// Trạng thái hiện diện do server quy định
+export type ApiStatus = 'available' | 'busy' | 'invisible' | 'offline'
+
 // Người dùng do server trả về, chỉ khai báo các trường client đang dùng
 export interface ApiUser {
   _id: string
   email: string
   username: string
   avatar?: string
-  status?: 'available' | 'busy' | 'invisible' | 'offline'
+  location?: string
+  slogan?: string
+  status?: ApiStatus
+}
+
+// Dữ liệu chỉnh sửa hồ sơ gửi lên server
+export interface UpdateInfoPayload {
+  username: string
+  location: string
+  slogan: string
 }
 
 export interface LoginPayload {

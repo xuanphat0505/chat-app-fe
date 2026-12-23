@@ -9,6 +9,7 @@ interface StatusDotProps {
 const STATUS_CLASSES: Record<UserStatus, string> = {
   online: 'bg-success',
   away: 'bg-warning',
+  invisible: 'bg-offline',
   offline: 'bg-offline',
 }
 

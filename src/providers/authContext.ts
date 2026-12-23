@@ -1,6 +1,6 @@
 import { createContext } from 'react'
-import type { LoginResult, RegisterPayload } from '@/types/auth'
-import type { User } from '@/types/user'
+import type { ApiUser, LoginResult, RegisterPayload } from '@/types/auth'
+import type { User, UserStatus } from '@/types/user'
 
 export interface AuthContextValue {
   user: User | null
@@ -9,6 +9,8 @@ export interface AuthContextValue {
   verifyOtp: (email: string, otp: string) => Promise<void>
   register: (payload: RegisterPayload) => Promise<void>
   logout: () => Promise<void>
+  updateUser: (apiUser: ApiUser) => void
+  changeStatus: (status: UserStatus) => Promise<void>
 }
 
 export const AuthContext = createContext<AuthContextValue | null>(null)

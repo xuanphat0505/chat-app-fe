@@ -3,10 +3,10 @@ import { authApi } from '@/apis/authApi'
 import { userApi } from '@/apis/userApi'
 import { refreshAccessToken, setAccessToken, setUnauthorizedHandler } from '@/apis/client'
 import { STORAGE_KEYS } from '@/constants/app'
-import type { LoginResponse, LoginResult, RegisterPayload } from '@/types/auth'
-import type { User } from '@/types/user'
+import type { ApiUser, LoginResponse, LoginResult, RegisterPayload } from '@/types/auth'
+import type { User, UserStatus } from '@/types/user'
 import { getDeviceId } from '@/utils/deviceId'
-import { mapApiUser } from '@/utils/mapApiUser'
+import { mapApiUser, toApiStatus } from '@/utils/mapApiUser'
 import { AuthContext } from './authContext'
 
 // Đọc người dùng đã lưu từ localStorage, trả về null nếu chưa có hoặc dữ liệu hỏng
@@ -93,9 +93,29 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, [clearSession])
 
+  // Đổi trạng thái: cập nhật giao diện ngay, gọi server sau và hoàn lại trạng thái cũ nếu thất bại
+  const changeStatus = useCallback(
+    async (status: UserStatus) => {
+      const apiStatus = toApiStatus(status)
+      if (!user || !apiStatus) return
+      const previous = user
+      saveUser({ ...user, status })
+      try {
+        await userApi.changeStatus(apiStatus)
+      } catch (error) {
+        saveUser(previous)
+        throw error
+      }
+    },
+    [user, saveUser],
+  )
+
+  // Cập nhật người dùng đang đăng nhập từ hồ sơ mới của server, dùng sau khi chỉnh sửa hồ sơ
+  const updateUser = useCallback((apiUser: ApiUser) => saveUser(mapApiUser(apiUser)), [saveUser])
+
   const value = useMemo(
-    () => ({ user, isInitializing, login, verifyOtp, register, logout }),
-    [user, isInitializing, login, verifyOtp, register, logout],
+    () => ({ user, isInitializing, login, verifyOtp, register, logout, updateUser, changeStatus }),
+    [user, isInitializing, login, verifyOtp, register, logout, updateUser, changeStatus],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
