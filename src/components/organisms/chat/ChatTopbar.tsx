@@ -12,6 +12,7 @@ interface ChatTopbarProps {
 const STATUS_TEXT: Record<UserStatus, string> = {
   online: 'Đang hoạt động',
   away: 'Vắng mặt',
+  invisible: 'Ngoại tuyến',
   offline: 'Ngoại tuyến',
 }
 

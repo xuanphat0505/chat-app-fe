@@ -17,5 +17,8 @@ export const ENDPOINTS = {
   },
   user: {
     me: "/user/me",
+    changeStatus: "/user/change",
+    updateInfo: "/user/update/info",
+    updateAvatar: "/user/update/avatar",
   },
 } as const;

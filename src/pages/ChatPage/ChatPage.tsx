@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChatTopbar, ConversationList, EmptyChatState, MessageComposer, MessageList, SettingsPanel, SideMenu } from '@/components/organisms'
+import { ChatTopbar, ConversationList, EmptyChatState, MessageComposer, MessageList, ProfilePanel, SettingsPanel, SideMenu } from '@/components/organisms'
 import { PinnedBar } from '@/components/molecules'
 import { useAuth } from '@/hooks/useAuth'
 import { useTheme } from '@/hooks/useTheme'
@@ -36,6 +36,7 @@ export function ChatPage() {
   // Chọn nội dung cột giữa theo tab đang mở
   const renderPanel = () => {
     if (activeTab === 'chats') return <ConversationList conversations={MOCK_CONVERSATIONS} activeId={activeId} onSelect={setActiveId} />
+    if (activeTab === 'profile') return <ProfilePanel />
     if (activeTab === 'settings') return <SettingsPanel />
     return <p className="p-6 text-sm text-text">Mục này sẽ được xây dựng ở bước sau.</p>
   }
