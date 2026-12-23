@@ -7,7 +7,6 @@ import {
   CallItem,
   ContactItem,
   ConversationItem,
-  FormField,
   ImageGrid,
   InfoRow,
   MessageBubble,
@@ -141,12 +140,8 @@ export function PreviewPage() {
 
       <Section title="Molecules: biểu mẫu và thông tin">
         <div className="flex w-full max-w-sm flex-col gap-4">
-          <FormField label="Mật khẩu" htmlFor="pw" action={<a className="text-secondary" href="#">Quên mật khẩu?</a>}>
-            <PasswordInput id="pw" placeholder="Nhập mật khẩu" />
-          </FormField>
-          <FormField label="Email" htmlFor="email" error="Email không hợp lệ">
-            <Input id="email" invalid defaultValue="abc" />
-          </FormField>
+          <PasswordInput placeholder="Nhập mật khẩu" />
+          <Input invalid defaultValue="abc" />
           <InfoRow icon={<MapPin className="size-4" />} text="California, USA" />
         </div>
       </Section>
