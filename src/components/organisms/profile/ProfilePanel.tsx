@@ -9,6 +9,7 @@ import type { ApiUser } from '@/types/auth';
 import type { UserStatus } from '@/types/user';
 import { getErrorMessage } from '@/utils/getErrorMessage';
 import { EditProfileModal } from './EditProfileModal';
+import { MyCodeSection } from './MyCodeSection';
 
 const EMPTY_TEXT = 'Chưa cập nhật';
 
@@ -58,6 +59,7 @@ export function ProfilePanel() {
         </>
       ),
     },
+    { title: 'Mã kết bạn', content: <MyCodeSection initialCode={profile.code} /> },
     { title: 'Ảnh và video', content: <p className="text-sm text-text">Chưa có ảnh hoặc video</p> },
     { title: 'Tệp đính kèm', content: <p className="text-sm text-text">Chưa có tệp đính kèm</p> },
   ];

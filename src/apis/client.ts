@@ -15,6 +15,11 @@ export function setAccessToken(token: string | null) {
   accessToken = token
 }
 
+// Đọc access token hiện tại, dùng khi kết nối socket
+export function getAccessToken() {
+  return accessToken
+}
+
 // Đăng ký hàm được gọi khi phiên hết hạn và không thể làm mới
 export function setUnauthorizedHandler(handler: (() => void) | null) {
   unauthorizedHandler = handler

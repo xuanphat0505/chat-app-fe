@@ -1,6 +1,7 @@
 export * from './chat'
 export * from './contact'
 export * from './form'
+export * from './notification'
 export * from './profile'
 export { AvatarWithStatus } from './AvatarWithStatus'
 export { NavIconButton } from './NavIconButton'

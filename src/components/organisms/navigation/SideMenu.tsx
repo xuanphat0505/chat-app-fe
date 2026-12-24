@@ -1,4 +1,4 @@
-import { Bookmark, CircleUser, Contact, MessagesSquare, Moon, PhoneCall, Settings, Sun } from 'lucide-react'
+import { Bell, CircleUser, Contact, MessagesSquare, Moon, PhoneCall, Settings, Sun } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Logo } from '@/components/atoms'
 import { NavIconButton, UserMenu } from '@/components/molecules'
@@ -13,6 +13,7 @@ interface SideMenuProps {
   onToggleTheme: () => void
   user: User
   onLogout: () => void
+  notificationCount?: number
 }
 
 interface TabConfig {
@@ -28,12 +29,12 @@ const TABS: TabConfig[] = [
   { id: 'chats', label: 'Tin nhắn', icon: <MessagesSquare className={ICON_CLASS} /> },
   { id: 'contacts', label: 'Danh bạ', icon: <Contact className={ICON_CLASS} /> },
   { id: 'calls', label: 'Cuộc gọi', icon: <PhoneCall className={ICON_CLASS} /> },
-  { id: 'bookmark', label: 'Đã lưu', icon: <Bookmark className={ICON_CLASS} /> },
+  { id: 'notifications', label: 'Thông báo', icon: <Bell className={ICON_CLASS} /> },
   { id: 'settings', label: 'Cài đặt', icon: <Settings className={ICON_CLASS} /> },
 ]
 
 // Thanh điều hướng dọc bên trái: logo, các tab, nút đổi theme và avatar người dùng
-export function SideMenu({ activeTab, onTabChange, theme, onToggleTheme, user, onLogout }: SideMenuProps) {
+export function SideMenu({ activeTab, onTabChange, theme, onToggleTheme, user, onLogout, notificationCount = 0 }: SideMenuProps) {
   const isDark = theme === 'dark'
 
   return (
@@ -41,7 +42,7 @@ export function SideMenu({ activeTab, onTabChange, theme, onToggleTheme, user, o
       <Logo />
       <div className="mt-6 flex flex-1 flex-col items-center gap-3">
         {TABS.map((tab) => (
-          <NavIconButton key={tab.id} icon={tab.icon} label={tab.label} active={tab.id === activeTab} onClick={() => onTabChange(tab.id)} />
+          <NavIconButton key={tab.id} icon={tab.icon} label={tab.label} active={tab.id === activeTab} badge={tab.id === 'notifications' ? notificationCount : 0} onClick={() => onTabChange(tab.id)} />
         ))}
       </div>
       <div className="flex flex-col items-center gap-3">

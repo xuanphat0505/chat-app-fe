@@ -4,5 +4,5 @@ import { mapApiUser } from './mapApiUser'
 
 // Chuyển người dùng từ API sang hồ sơ đầy đủ dùng ở panel Profile
 export function mapApiProfile(apiUser: ApiUser): UserProfile {
-  return { ...mapApiUser(apiUser), email: apiUser.email, location: apiUser.location, slogan: apiUser.slogan }
+  return { ...mapApiUser(apiUser), email: apiUser.email, code: apiUser.code, location: apiUser.location, slogan: apiUser.slogan }
 }
