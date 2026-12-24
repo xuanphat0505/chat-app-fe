@@ -6,11 +6,12 @@ interface NavIconButtonProps {
   icon: ReactNode
   label: string
   active?: boolean
+  badge?: number
   onClick?: () => void
 }
 
 // Nút icon của thanh điều hướng bên trái, tab đang chọn đổi màu và có thanh chỉ báo
-export function NavIconButton({ icon, label, active = false, onClick }: NavIconButtonProps) {
+export function NavIconButton({ icon, label, active = false, badge = 0, onClick }: NavIconButtonProps) {
   return (
     <Tooltip text={label} side="right">
       <button
@@ -25,6 +26,11 @@ export function NavIconButton({ icon, label, active = false, onClick }: NavIconB
         )}
       >
         {icon}
+        {badge > 0 && (
+          <span className="absolute right-1 top-1 flex min-w-4 items-center justify-center rounded-full bg-danger px-1 text-[10px] font-semibold leading-4 text-white">
+            {badge > 9 ? '9+' : badge}
+          </span>
+        )}
         {active && <span className="absolute -right-2 top-1/2 h-5 w-0.5 -translate-y-1/2 bg-primary" />}
       </button>
     </Tooltip>

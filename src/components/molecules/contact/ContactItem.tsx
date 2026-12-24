@@ -1,19 +1,38 @@
-import { EllipsisVertical } from 'lucide-react'
+import { Dropdown, type MenuProps } from 'antd'
+import { Ban, EllipsisVertical, Info, ShieldCheck, UserMinus } from 'lucide-react'
 import { Avatar, IconButton } from '@/components/atoms'
 
 interface ContactItemProps {
   name: string
   avatarUrl?: string
-  onMenuClick?: () => void
+  isBlocked?: boolean
+  onViewDetail?: () => void
+  onToggleBlock?: () => void
+  onRemove?: () => void
 }
 
-// Một liên hệ trong danh bạ, có nút menu ở bên phải
-export function ContactItem({ name, avatarUrl, onMenuClick }: ContactItemProps) {
+// Một liên hệ trong danh bạ, nút menu bên phải mở các thao tác xem chi tiết, chặn và xóa
+export function ContactItem({ name, avatarUrl, isBlocked = false, onViewDetail, onToggleBlock, onRemove }: ContactItemProps) {
+  const items: MenuProps['items'] = [
+    { key: 'detail', label: 'Xem chi tiết', icon: <Info className="size-4" />, onClick: onViewDetail },
+    {
+      key: 'block',
+      label: isBlocked ? 'Bỏ chặn' : 'Chặn',
+      icon: isBlocked ? <ShieldCheck className="size-4" /> : <Ban className="size-4" />,
+      onClick: onToggleBlock,
+    },
+    { type: 'divider' },
+    { key: 'remove', label: 'Xóa liên hệ', icon: <UserMinus className="size-4" />, danger: true, onClick: onRemove },
+  ]
+
   return (
     <div className="flex items-center gap-3 py-2">
       <Avatar name={name} src={avatarUrl} size="xs" />
       <span className="flex-1 truncate text-sm font-medium text-text">{name}</span>
-      <IconButton size="sm" label={`Tùy chọn của ${name}`} icon={<EllipsisVertical className="size-4" />} onClick={onMenuClick} />
+      {isBlocked && <span className="text-xs text-danger">Đã chặn</span>}
+      <Dropdown trigger={['click']} placement="bottomRight" menu={{ items }}>
+        <IconButton size="sm" label={`Tùy chọn của ${name}`} icon={<EllipsisVertical className="size-4" />} />
+      </Dropdown>
     </div>
   )
 }

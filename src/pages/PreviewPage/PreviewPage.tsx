@@ -108,7 +108,7 @@ export function PreviewPage() {
           <ConversationItem name="Katrina Winters" status="offline" />
           <ConversationItem name="Dean Vargas" status="away" unreadCount={5} />
           <div className="px-6">
-            <ContactItem name="Alvarez Luna" />
+            <ContactItem name="Alvarez Luna" onRemove={() => undefined} onViewDetail={() => undefined} onToggleBlock={() => undefined} />
           </div>
           <CallItem name="Burgess Burt" direction="incoming" kind="video" dateText="5 May, 2016" durationText="5:37" />
           <CallItem name="Bryant Shaffer" direction="missed" kind="voice" dateText="17 May, 2014" durationText="5:24" />

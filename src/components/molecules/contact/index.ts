@@ -1,3 +1,5 @@
 export { CallItem } from './CallItem'
 export type { CallDirection, CallKind } from './CallItem'
+export { ContactGroupSection } from './ContactGroupSection'
 export { ContactItem } from './ContactItem'
+export { SearchResultItem } from './SearchResultItem'

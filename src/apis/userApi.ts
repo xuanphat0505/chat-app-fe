@@ -1,4 +1,5 @@
 import type { ApiStatus, ApiUser, UpdateInfoPayload } from '@/types/auth'
+import type { ApiSearchedUser } from '@/types/contact'
 import { apiClient } from './client'
 import { ENDPOINTS } from './endpoints'
 
@@ -23,5 +24,22 @@ export const userApi = {
     body.append('avatar', file)
     const { data } = await apiClient.put<{ success: boolean; data: { avatar: string } }>(ENDPOINTS.user.updateAvatar, body)
     return data.data.avatar
+  },  // Lấy hồ sơ của một người trong danh bạ
+  async getContactProfile(userId: string) {
+    const { data } = await apiClient.get<{ success: boolean; data: { receiver: ApiUser } }>(ENDPOINTS.user.receiver(userId))
+    return data.data.receiver
+  },
+  // Chặn hoặc bỏ chặn một người, trả về true nếu giờ đang chặn
+  async toggleBlock(userId: string) {
+    const { data } = await apiClient.put<{ success: boolean; blocked: boolean }>(ENDPOINTS.user.block(userId))
+    return data.blocked
+  },  // Đặt lại mã kết bạn của mình, trả về mã mới
+  async regenerateCode() {
+    const { data } = await apiClient.post<{ success: boolean; data: { code: string } }>(ENDPOINTS.user.regenerateCode)
+    return data.data.code
+  },  // Tìm người dùng khác theo tên, từ khóa phải đủ độ dài tối thiểu
+  async searchUsers(keyword: string) {
+    const { data } = await apiClient.get<{ success: boolean; data: ApiSearchedUser[] }>(ENDPOINTS.user.search, { params: { keyword } })
+    return data.data
   },
 }

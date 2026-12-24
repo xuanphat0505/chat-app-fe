@@ -6,9 +6,11 @@ export interface ApiUser {
   _id: string
   email: string
   username: string
+  code?: string
   avatar?: string
   location?: string
   slogan?: string
+  blockedUsers?: string[]
   status?: ApiStatus
 }
 

@@ -2,6 +2,11 @@ export const API_BASE_URL =
   (import.meta.env.VITE_API_BASE_URL as string | undefined) ??
   "http://localhost:5000/api/v1";
 
+// Địa chỉ máy chủ socket, mặc định cùng máy chủ với API
+export const SOCKET_URL =
+  (import.meta.env.VITE_SOCKET_URL as string | undefined) ??
+  new URL(API_BASE_URL).origin;
+
 // Đường dẫn các endpoint
 export const ENDPOINTS = {
   auth: {
@@ -15,10 +20,24 @@ export const ENDPOINTS = {
     resetPassword: "/auth/reset-password",
     changePassword: "/auth/changePassword",
   },
+  notification: {
+    list: "/notifications",
+    readAll: "/notifications/read",
+  },
+  contact: {
+    list: "/contacts",
+    add: "/contacts/add",
+    response: "/contacts/response",
+    remove: (contactId: string) => `/contacts/delete/${contactId}`,
+  },
   user: {
     me: "/user/me",
     changeStatus: "/user/change",
     updateInfo: "/user/update/info",
     updateAvatar: "/user/update/avatar",
+    regenerateCode: "/user/code/regenerate",
+    search: "/user/search-users",
+    receiver: (userId: string) => `/user/receiver/${userId}`,
+    block: (userId: string) => `/user/block/${userId}`,
   },
 } as const;

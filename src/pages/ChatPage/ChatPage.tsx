@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { ChatTopbar, ConversationList, EmptyChatState, MessageComposer, MessageList, ProfilePanel, SettingsPanel, SideMenu } from '@/components/organisms'
+import { ChatTopbar, ContactsPanel, ConversationList, EmptyChatState, MessageComposer, MessageList, NotificationsPanel, ProfilePanel, SettingsPanel, SideMenu } from '@/components/organisms'
 import { PinnedBar } from '@/components/molecules'
 import { useAuth } from '@/hooks/useAuth'
+import { useNotifications } from '@/hooks/useNotifications'
 import { useTheme } from '@/hooks/useTheme'
 import { MainLayout } from '@/layouts'
 import { MOCK_CONVERSATIONS } from '@/mocks/conversations'
@@ -19,6 +20,7 @@ function getCurrentTime(): string {
 export function ChatPage() {
   const { theme, toggleTheme } = useTheme()
   const { user, logout } = useAuth()
+  const { unreadCount } = useNotifications()
   const [activeTab, setActiveTab] = useState<SideMenuTab>('chats')
   const [activeId, setActiveId] = useState<string>()
   const [messagesByConversation, setMessagesByConversation] = useState(MOCK_MESSAGES)
@@ -37,6 +39,8 @@ export function ChatPage() {
   const renderPanel = () => {
     if (activeTab === 'chats') return <ConversationList conversations={MOCK_CONVERSATIONS} activeId={activeId} onSelect={setActiveId} />
     if (activeTab === 'profile') return <ProfilePanel />
+    if (activeTab === 'contacts') return <ContactsPanel />
+    if (activeTab === 'notifications') return <NotificationsPanel />
     if (activeTab === 'settings') return <SettingsPanel />
     return <p className="p-6 text-sm text-text">Mục này sẽ được xây dựng ở bước sau.</p>
   }
@@ -46,7 +50,7 @@ export function ChatPage() {
 
   return (
     <MainLayout
-      sidebar={<SideMenu activeTab={activeTab} onTabChange={setActiveTab} theme={theme} onToggleTheme={toggleTheme} user={user} onLogout={logout} />}
+      sidebar={<SideMenu activeTab={activeTab} onTabChange={setActiveTab} theme={theme} onToggleTheme={toggleTheme} user={user} onLogout={logout} notificationCount={unreadCount} />}
       panel={renderPanel()}
     >
       {activeConversation ? (
