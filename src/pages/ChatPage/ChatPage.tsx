@@ -1,45 +1,49 @@
 import { useState } from 'react'
-import { ChatTopbar, ContactsPanel, ConversationList, EmptyChatState, MessageComposer, MessageList, NotificationsPanel, ProfilePanel, SettingsPanel, SideMenu } from '@/components/organisms'
-import { PinnedBar } from '@/components/molecules'
+import { ChatWindow, ContactsPanel, ConversationList, EmptyChatState, NotificationsPanel, ProfilePanel, SettingsPanel, SideMenu } from '@/components/organisms'
 import { useAuth } from '@/hooks/useAuth'
+import { useChatUi } from '@/hooks/useChatUi'
 import { useNotifications } from '@/hooks/useNotifications'
 import { useTheme } from '@/hooks/useTheme'
 import { MainLayout } from '@/layouts'
-import { MOCK_CONVERSATIONS } from '@/mocks/conversations'
-import { MOCK_MESSAGES } from '@/mocks/messages'
-import { MOCK_CURRENT_USER } from '@/mocks/users'
-import type { Message } from '@/types/message'
+import { useConversationsQuery, usePeerQuery } from '@/queries'
 import type { SideMenuTab } from '@/types/navigation'
+import { getErrorMessage } from '@/utils/getErrorMessage'
 
-// Lấy giờ hiện tại dạng HH:mm để gán cho tin nhắn vừa gửi
-function getCurrentTime(): string {
-  return new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
-}
-
-// Trang chat chính: ghép side menu, danh sách hội thoại và khung chat với dữ liệu giả
+// Trang chat chính: ghép side menu, danh sách hội thoại thật và khung chat của hội thoại đang mở
 export function ChatPage() {
   const { theme, toggleTheme } = useTheme()
   const { user, logout } = useAuth()
   const { unreadCount } = useNotifications()
+  const { activePeerId, openConversation } = useChatUi()
   const [activeTab, setActiveTab] = useState<SideMenuTab>('chats')
-  const [activeId, setActiveId] = useState<string>()
-  const [messagesByConversation, setMessagesByConversation] = useState(MOCK_MESSAGES)
-  const [showPinnedBar, setShowPinnedBar] = useState(true)
+  const conversations = useConversationsQuery()
 
-  const activeConversation = MOCK_CONVERSATIONS.find((item) => item.id === activeId)
+  // Người đang chat lấy từ danh sách hội thoại, nếu chưa từng nhắn tin thì tải hồ sơ từ danh bạ
+  const peerFromList = conversations.data?.find((item) => item.peer.id === activePeerId)?.peer
+  const peerFromProfile = usePeerQuery(activePeerId, !peerFromList)
+  const activePeer = peerFromList ?? peerFromProfile.data
 
-  // Thêm tin nhắn văn bản mới của người dùng vào cuộc trò chuyện đang mở
-  const handleSend = (text: string) => {
-    if (!activeId) return
-    const message: Message = { id: crypto.randomUUID(), senderId: MOCK_CURRENT_USER.id, type: 'text', text, time: getCurrentTime() }
-    setMessagesByConversation((current) => ({ ...current, [activeId]: [...(current[activeId] ?? []), message] }))
+  // Mở hội thoại với một liên hệ rồi chuyển về tab tin nhắn
+  const handleOpenChat = (peerId: string) => {
+    openConversation(peerId)
+    setActiveTab('chats')
   }
 
   // Chọn nội dung cột giữa theo tab đang mở
   const renderPanel = () => {
-    if (activeTab === 'chats') return <ConversationList conversations={MOCK_CONVERSATIONS} activeId={activeId} onSelect={setActiveId} />
+    if (activeTab === 'chats') {
+      return (
+        <ConversationList
+          conversations={conversations.data ?? []}
+          isLoading={conversations.isPending}
+          error={conversations.error ? getErrorMessage(conversations.error) : null}
+          activeId={activePeerId}
+          onSelect={openConversation}
+        />
+      )
+    }
     if (activeTab === 'profile') return <ProfilePanel />
-    if (activeTab === 'contacts') return <ContactsPanel />
+    if (activeTab === 'contacts') return <ContactsPanel onOpenChat={handleOpenChat} />
     if (activeTab === 'notifications') return <NotificationsPanel />
     if (activeTab === 'settings') return <SettingsPanel />
     return <p className="p-6 text-sm text-text">Mục này sẽ được xây dựng ở bước sau.</p>
@@ -53,13 +57,8 @@ export function ChatPage() {
       sidebar={<SideMenu activeTab={activeTab} onTabChange={setActiveTab} theme={theme} onToggleTheme={toggleTheme} user={user} onLogout={logout} notificationCount={unreadCount} />}
       panel={renderPanel()}
     >
-      {activeConversation ? (
-        <div className="flex h-full flex-col">
-          <ChatTopbar peer={activeConversation.peer} />
-          {showPinnedBar && <PinnedBar count={2} onClose={() => setShowPinnedBar(false)} />}
-          <MessageList messages={messagesByConversation[activeConversation.id] ?? []} currentUser={MOCK_CURRENT_USER} peer={activeConversation.peer} />
-          <MessageComposer onSend={handleSend} />
-        </div>
+      {activePeer ? (
+        <ChatWindow key={activePeer.id} peer={activePeer} currentUser={user} />
       ) : (
         <EmptyChatState onStart={() => setActiveTab('chats')} />
       )}

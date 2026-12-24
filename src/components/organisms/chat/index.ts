@@ -1,4 +1,6 @@
 export { ChatTopbar } from './ChatTopbar'
+export { ChatWindow } from './ChatWindow'
 export { EmptyChatState } from './EmptyChatState'
 export { MessageComposer } from './MessageComposer'
 export { MessageList } from './MessageList'
+export { MessageItem } from './MessageItem'

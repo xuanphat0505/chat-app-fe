@@ -11,8 +11,12 @@ import { getErrorMessage } from '@/utils/getErrorMessage'
 import { AddContactModal } from './AddContactModal'
 import { ContactDetailModal } from './ContactDetailModal'
 
-// Panel danh bạ ở cột giữa: tìm kiếm theo tên, danh sách nhóm theo chữ cái, thêm và xóa liên hệ
-export function ContactsPanel() {
+interface ContactsPanelProps {
+  onOpenChat: (contactId: string) => void
+}
+
+// Panel danh bạ ở cột giữa: tìm kiếm theo tên, danh sách nhóm theo chữ cái, nhắn tin, thêm và xóa liên hệ
+export function ContactsPanel({ onOpenChat }: ContactsPanelProps) {
   const { groups, blockedIds, error, isLoading, removeContact, toggleBlock, reload } = useContacts()
   const [query, setQuery] = useState('')
   const [isAdding, setIsAdding] = useState(false)
@@ -64,6 +68,7 @@ export function ContactsPanel() {
             name={contact.name}
             avatarUrl={contact.avatarUrl}
             isBlocked={blockedIds.includes(contact.id)}
+            onMessage={() => onOpenChat(contact.id)}
             onViewDetail={() => setDetailId(contact.id)}
             onToggleBlock={() => handleToggleBlock(contact)}
             onRemove={() => confirmRemove(contact)}

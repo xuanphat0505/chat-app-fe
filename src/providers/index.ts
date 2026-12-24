@@ -1,4 +1,7 @@
 export { ThemeProvider } from './ThemeProvider'
 export { AuthProvider } from './AuthProvider'
+export { ChatSocketSync } from './ChatSocketSync'
+export { ChatUiProvider } from './ChatUiProvider'
 export { NotificationsProvider } from './NotificationsProvider'
+export { QueryProvider } from './QueryProvider'
 export { SocketProvider } from './SocketProvider'
