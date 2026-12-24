@@ -30,6 +30,16 @@ export const ENDPOINTS = {
     response: "/contacts/response",
     remove: (contactId: string) => `/contacts/delete/${contactId}`,
   },
+  message: {
+    recent: "/messages/recent",
+    history: (peerId: string) => `/messages/${peerId}`,
+    send: (peerId: string) => `/messages/send/${peerId}`,
+    read: (peerId: string) => `/messages/read/${peerId}`,
+    react: (messageId: string) => `/messages/react/${messageId}`,
+    pin: (messageId: string) => `/messages/pinned/${messageId}`,
+    revokeBoth: (messageId: string) => `/messages/revoke/both/${messageId}`,
+    hideForSelf: (messageId: string) => `/messages/revoke/single/${messageId}`,
+  },
   user: {
     me: "/user/me",
     changeStatus: "/user/change",

@@ -22,7 +22,7 @@ export function toApiStatus(status: UserStatus): ApiStatus | undefined {
 }
 
 // Chuyển người dùng từ API sang kiểu User dùng trong giao diện
-export function mapApiUser(apiUser: ApiUser): User {
+export function mapApiUser(apiUser: Pick<ApiUser, '_id' | 'username' | 'avatar' | 'status'>): User {
   return {
     id: apiUser._id,
     name: apiUser.username,

@@ -1,19 +1,21 @@
 import { Dropdown, type MenuProps } from 'antd'
-import { Ban, EllipsisVertical, Info, ShieldCheck, UserMinus } from 'lucide-react'
+import { Ban, EllipsisVertical, Info, MessageSquare, ShieldCheck, UserMinus } from 'lucide-react'
 import { Avatar, IconButton } from '@/components/atoms'
 
 interface ContactItemProps {
   name: string
   avatarUrl?: string
   isBlocked?: boolean
+  onMessage?: () => void
   onViewDetail?: () => void
   onToggleBlock?: () => void
   onRemove?: () => void
 }
 
-// Một liên hệ trong danh bạ, nút menu bên phải mở các thao tác xem chi tiết, chặn và xóa
-export function ContactItem({ name, avatarUrl, isBlocked = false, onViewDetail, onToggleBlock, onRemove }: ContactItemProps) {
+// Một liên hệ trong danh bạ, nút menu bên phải mở các thao tác nhắn tin, xem chi tiết, chặn và xóa
+export function ContactItem({ name, avatarUrl, isBlocked = false, onMessage, onViewDetail, onToggleBlock, onRemove }: ContactItemProps) {
   const items: MenuProps['items'] = [
+    { key: 'message', label: 'Nhắn tin', icon: <MessageSquare className="size-4" />, onClick: onMessage },
     { key: 'detail', label: 'Xem chi tiết', icon: <Info className="size-4" />, onClick: onViewDetail },
     {
       key: 'block',
