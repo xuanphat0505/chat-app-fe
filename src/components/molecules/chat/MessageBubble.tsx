@@ -1,4 +1,4 @@
-import { CheckCheck } from 'lucide-react'
+import { CheckCheck, Pin } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Avatar } from '@/components/atoms'
 import { cn } from '@/utils/cn'
@@ -13,6 +13,7 @@ interface MessageBubbleProps {
   time: string
   seen?: boolean
   plain?: boolean
+  isPinned?: boolean
   // Dòng người gửi và giờ chỉ hiện ở tin cuối của mỗi cụm cùng người gửi
   showInfo?: boolean
   localStatus?: 'sending' | 'failed'
@@ -38,7 +39,7 @@ function LocalStatus({ status, progress, onRetry }: { status: 'sending' | 'faile
 }
 
 // Tin nhắn gồm phần nội dung và dòng thông tin người gửi; plain dùng cho ảnh không cần khung bong bóng
-export function MessageBubble({ id, direction, senderName, avatarUrl, time, seen = false, plain = false, showInfo = true, localStatus, uploadProgress, onRetry, actions, reactions, children }: MessageBubbleProps) {
+export function MessageBubble({ id, direction, senderName, avatarUrl, time, seen = false, plain = false, isPinned = false, showInfo = true, localStatus, uploadProgress, onRetry, actions, reactions, children }: MessageBubbleProps) {
   const isOut = direction === 'out'
 
   return (
@@ -55,6 +56,14 @@ export function MessageBubble({ id, direction, senderName, avatarUrl, time, seen
           >
             {children}
           </div>
+          {isPinned && (
+            <span
+              title="Tin đã ghim"
+              className={cn('absolute -top-2 flex size-5 items-center justify-center rounded-full border border-line bg-body shadow-card', isOut ? '-left-2' : '-right-2')}
+            >
+              <Pin className="size-3 text-warning-text" aria-label="Tin đã ghim" />
+            </span>
+          )}
           {reactions && <div className="absolute -bottom-3 right-2">{reactions}</div>}
         </div>
         {!isOut && actions}

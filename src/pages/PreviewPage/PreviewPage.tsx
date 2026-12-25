@@ -122,7 +122,7 @@ export function PreviewPage() {
 
       <Section title="Molecules: tin nhắn">
         <div className="flex w-full max-w-xl flex-col gap-5 rounded-md bg-body p-4">
-          <PinnedBar count={10} previewText="Yeah everything is fine" onClick={() => {}} />
+          <PinnedBar items={[{ id: '1', senderName: 'Marguerite', text: 'Yeah everything is fine' }, { id: '2', senderName: 'Bạn', text: 'See you tomorrow' }]} onJump={() => {}} onUnpin={() => {}} />
           <MessageBubble direction="in" senderName="Marguerite Campbell" time="09:40am">
             Yeah everything is fine. Our next meeting tomorrow at 10.00 AM
           </MessageBubble>

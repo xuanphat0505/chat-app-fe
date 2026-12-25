@@ -38,6 +38,7 @@ export function MessageItem({ message, currentUserId, senderName, peerName, avat
       time={formatMessageTime(message.createdAt)}
       seen={message.isRead}
       plain={message.kind === 'image' && !message.text && !message.isRevoked}
+      isPinned={message.isPinned && !message.isRevoked}
       showInfo={showInfo}
       localStatus={message.localStatus}
       uploadProgress={message.uploadProgress}
