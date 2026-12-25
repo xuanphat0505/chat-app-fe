@@ -45,9 +45,9 @@ export function ChatWindow({ peer, currentUser }: ChatWindowProps) {
     send(text, attachments)
   }
 
-  // Tin ghim lấy từ phần lịch sử đã tải, tin ghim mới nhất nằm cuối
+  // Tin ghim lấy từ phần lịch sử đã tải, thanh ghim xếp tin mới nhất trong dòng chat lên đầu
   const pinned = history.data?.filter((item) => item.isPinned && !item.isRevoked) ?? []
-  const latestPinned = pinned[pinned.length - 1]
+  const pinnedItems = [...pinned].reverse().map((item) => ({ id: item.id, senderName: item.senderId === currentUser.id ? 'Bạn' : peer.name, text: describeMessage(item) }))
 
   // Lý do khóa ô soạn tin khi một trong hai bên đã chặn
   const lockedReason = isBlockedByMe ? 'Bạn đã chặn người này. Hãy bỏ chặn để tiếp tục nhắn tin.' : info.data?.isBlockedByReceiver ? 'Bạn không thể trả lời cuộc trò chuyện này.' : undefined
@@ -90,7 +90,7 @@ export function ChatWindow({ peer, currentUser }: ChatWindowProps) {
     <div className="flex h-full flex-col">
       <ChatTopbar peer={peer} onSearch={() => setIsSearching((value) => !value)} onInfo={handleOpenInfo} onBack={() => openConversation(null)} />
       {isSearching && <ChatSearchPanel peer={peer} currentUserId={currentUser.id} onSelect={jumpToMessage} onClose={() => setIsSearching(false)} />}
-      {latestPinned && <PinnedBar count={pinned.length} previewText={describeMessage(latestPinned)} onClick={() => jumpToMessage(latestPinned.id)} />}
+      <PinnedBar items={pinnedItems} onJump={jumpToMessage} onUnpin={(messageId) => pinned.forEach((item) => item.id === messageId && actions.togglePin(item))} />
       {renderBody()}
       {typingPeerIds.includes(peer.id) && <TypingIndicator name={peer.name} />}
       <MessageComposer onSend={handleSend} onTyping={notifyTyping} disabled={!history.isSuccess} lockedReason={lockedReason} />
