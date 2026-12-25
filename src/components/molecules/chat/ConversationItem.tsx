@@ -9,12 +9,13 @@ interface ConversationItemProps {
   preview?: string
   time?: string
   unreadCount?: number
+  isTyping?: boolean
   active?: boolean
   onClick?: () => void
 }
 
-// Một dòng hội thoại trong danh sách chat gồm tên, giờ, tin nhắn cuối và số chưa đọc, dòng đang chọn tô nền primary
-export function ConversationItem({ name, avatarUrl, status, preview, time, unreadCount = 0, active = false, onClick }: ConversationItemProps) {
+// Một dòng hội thoại trong danh sách chat gồm tên, giờ, tin nhắn cuối và số chưa đọc, khi người kia đang soạn tin thì thay tin nhắn cuối bằng dòng báo, dòng đang chọn tô nền primary
+export function ConversationItem({ name, avatarUrl, status, preview, time, unreadCount = 0, isTyping = false, active = false, onClick }: ConversationItemProps) {
   const hasUnread = unreadCount > 0
 
   return (
@@ -34,7 +35,11 @@ export function ConversationItem({ name, avatarUrl, status, preview, time, unrea
           {time && <span className={cn('shrink-0 text-xs', active ? 'text-white/80' : 'text-text')}>{time}</span>}
         </span>
         <span className="flex items-center justify-between gap-2">
-          <span className={cn('truncate text-xs', active ? 'text-white/80' : hasUnread ? 'font-semibold text-emphasis' : 'text-text')}>{preview}</span>
+          {isTyping ? (
+            <span className={cn('animate-pulse truncate text-xs', active ? 'text-white' : 'text-primary')}>Đang soạn tin...</span>
+          ) : (
+            <span className={cn('truncate text-xs', active ? 'text-white/80' : hasUnread ? 'font-semibold text-emphasis' : 'text-text')}>{preview}</span>
+          )}
           {hasUnread && <span className={cn('shrink-0 text-xs font-semibold', !active && 'text-emphasis')}>{unreadCount}</span>}
         </span>
       </span>

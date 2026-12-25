@@ -1,6 +1,7 @@
 import { Plus } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { IconButton } from '@/components/atoms'
+import { useChatUi } from '@/hooks/useChatUi'
 import { ConversationItem, SearchInput, SectionHeader } from '@/components/molecules'
 import type { Conversation } from '@/types/conversation'
 import { formatConversationTime } from '@/utils/formatConversationTime'
@@ -17,6 +18,7 @@ interface ConversationListProps {
 // Danh sách hội thoại có ô tìm kiếm theo tên, mỗi dòng hiện tin nhắn cuối, giờ và số chưa đọc
 export function ConversationList({ conversations, isLoading = false, error, activeId, onSelect, onAdd }: ConversationListProps) {
   const [query, setQuery] = useState('')
+  const { typingPeerIds } = useChatUi()
 
   const filtered = useMemo(() => {
     const keyword = query.trim().toLowerCase()
@@ -58,6 +60,7 @@ export function ConversationList({ conversations, isLoading = false, error, acti
                   preview={item.lastMessage.text}
                   time={formatConversationTime(item.lastMessage.createdAt)}
                   unreadCount={item.unreadCount}
+                  isTyping={typingPeerIds.includes(item.peer.id)}
                   active={item.peer.id === activeId}
                   onClick={() => onSelect(item.peer.id)}
                 />
