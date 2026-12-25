@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChatWindow, ContactsPanel, ConversationList, EmptyChatState, NotificationsPanel, ProfilePanel, SettingsPanel, SideMenu } from '@/components/organisms'
+import { CallsPanel, ChatWindow, ContactsPanel, ConversationList, EmptyChatState, NotificationsPanel, ProfilePanel, SettingsPanel, SideMenu } from '@/components/organisms'
 import { useAuth } from '@/hooks/useAuth'
 import { useChatUi } from '@/hooks/useChatUi'
 import { useNotifications } from '@/hooks/useNotifications'
@@ -45,6 +45,7 @@ export function ChatPage() {
     if (activeTab === 'profile') return <ProfilePanel />
     if (activeTab === 'contacts') return <ContactsPanel onOpenChat={handleOpenChat} />
     if (activeTab === 'notifications') return <NotificationsPanel />
+    if (activeTab === 'calls') return <CallsPanel />
     if (activeTab === 'settings') return <SettingsPanel />
     return <p className="p-6 text-sm text-text">Mục này sẽ được xây dựng ở bước sau.</p>
   }

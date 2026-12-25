@@ -1,3 +1,4 @@
+export * from './call'
 export * from './chat'
 export * from './contact'
 export * from './form'

@@ -41,6 +41,10 @@ export const ENDPOINTS = {
     revokeBoth: (messageId: string) => `/messages/revoke/both/${messageId}`,
     hideForSelf: (messageId: string) => `/messages/revoke/single/${messageId}`,
   },
+  call: {
+    token: "/calls/token",
+    history: "/calls/history",
+  },
   user: {
     me: "/user/me",
     changeStatus: "/user/change",
