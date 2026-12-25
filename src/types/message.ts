@@ -62,6 +62,14 @@ export interface ApiMessage {
   createdAt: string
 }
 
+// Một tin khớp từ khóa do server trả về, nội dung đã giải mã
+export interface ApiSearchResult {
+  _id: string
+  senderId: string
+  content: string
+  createdAt: string
+}
+
 // Phản hồi phân trang của lịch sử tin nhắn
 export interface ApiMessagesResponse {
   data: ApiMessage[]

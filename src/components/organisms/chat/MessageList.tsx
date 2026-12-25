@@ -68,6 +68,7 @@ export function MessageList({ messages, currentUser, peer, hasMore = false, isLo
                 message={message}
                 currentUserId={currentUser.id}
                 senderName={isOut ? 'Bạn' : sender.name}
+                peerName={peer.name}
                 avatarUrl={sender.avatarUrl}
                 showInfo={isClusterEnd}
                 actions={actions}

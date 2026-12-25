@@ -1,5 +1,5 @@
 import type { ApiRecentChat } from '@/types/conversation'
-import type { ApiMessage, ApiMessagesResponse } from '@/types/message'
+import type { ApiMessage, ApiMessagesResponse, ApiSearchResult } from '@/types/message'
 import { apiClient } from './client'
 import { ENDPOINTS } from './endpoints'
 
@@ -29,6 +29,11 @@ export const messageApi = {
   // Đánh dấu mọi tin chưa đọc của người này gửi cho mình là đã đọc
   async markRead(peerId: string) {
     await apiClient.put(ENDPOINTS.message.read(peerId))
+  },
+  // Tìm tin có chứa từ khóa trong hội thoại, kết quả từ mới đến cũ
+  async search(peerId: string, keyword: string) {
+    const { data } = await apiClient.post<{ messages: ApiSearchResult[] }>(ENDPOINTS.message.search(peerId), { keyword })
+    return data.messages
   },
   // Thả cảm xúc vào tin, icon rỗng là gỡ cảm xúc của mình, trả về toàn bộ cảm xúc của tin sau khi cập nhật
   async react(messageId: string, icon: string) {

@@ -10,6 +10,7 @@ interface MessageItemProps {
   message: Message
   currentUserId: string
   senderName: string
+  peerName: string
   avatarUrl?: string
   showInfo: boolean
   actions: MessageActionHandlers
@@ -17,7 +18,7 @@ interface MessageItemProps {
 }
 
 // Một tin nhắn hoàn chỉnh: bong bóng, thanh thao tác và cảm xúc; tin đang gửi hoặc gửi lỗi chưa có trên server nên không có thao tác
-export function MessageItem({ message, currentUserId, senderName, avatarUrl, showInfo, actions, onRetry }: MessageItemProps) {
+export function MessageItem({ message, currentUserId, senderName, peerName, avatarUrl, showInfo, actions, onRetry }: MessageItemProps) {
   const isOut = message.senderId === currentUserId
   const isSaved = !message.localStatus
   const canCopy = Boolean(message.text) && !message.isRevoked
@@ -59,7 +60,7 @@ export function MessageItem({ message, currentUserId, senderName, avatarUrl, sho
       }
       reactions={
         message.reactions.length > 0 && !message.isRevoked ? (
-          <MessageReactions reactions={message.reactions} currentUserId={currentUserId} onToggle={(icon) => actions.toggleReaction(message, icon)} />
+          <MessageReactions reactions={message.reactions} currentUserId={currentUserId} peerName={peerName} onToggle={(icon) => actions.toggleReaction(message, icon)} />
         ) : undefined
       }
     >

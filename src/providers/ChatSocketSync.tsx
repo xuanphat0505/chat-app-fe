@@ -6,7 +6,7 @@ import { useChatUi } from '@/hooks/useChatUi'
 import { useSocket } from '@/hooks/useSocket'
 import { useSocketEvent } from '@/hooks/useSocketEvent'
 import { chatKeys } from '@/queries'
-import { patchMessageById, patchUserStatus, markSentMessagesRead, REVOKED_PATCH, setConversationLastMessage, upsertMessage } from '@/queries/chatCache'
+import { patchMessageById, setBlockedByPeer, patchUserStatus, markSentMessagesRead, REVOKED_PATCH, setConversationLastMessage, upsertMessage } from '@/queries/chatCache'
 import type { ApiStatus } from '@/types/auth'
 import type { ApiChatListUpdate, ApiChatUser } from '@/types/conversation'
 import type { ApiMessage } from '@/types/message'
@@ -55,6 +55,10 @@ export function ChatSocketSync() {
 
   // Tin được ghim hoặc bỏ ghim
   useSocketEvent<{ _id: string; isPinned: boolean }>(SOCKET_EVENTS.pinnedMessage, ({ _id, isPinned }) => patchMessageById(queryClient, _id, { isPinned }))
+
+  // Người kia chặn hoặc bỏ chặn mình, ô soạn tin khóa hoặc mở lại ngay
+  useSocketEvent<{ userId: string }>(SOCKET_EVENTS.blockedByUser, ({ userId }) => setBlockedByPeer(queryClient, userId, true))
+  useSocketEvent<{ userId: string }>(SOCKET_EVENTS.unblockedByUser, ({ userId }) => setBlockedByPeer(queryClient, userId, false))
 
   // Bị xóa khỏi danh bạ thì tin nhắn giữa hai người cũng bị xóa trên server, tải lại để đồng bộ
   useSocketEvent(SOCKET_EVENTS.contactDeleted, () => {

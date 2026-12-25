@@ -49,6 +49,13 @@ export function ChatPage() {
     return <p className="p-6 text-sm text-text">Mục này sẽ được xây dựng ở bước sau.</p>
   }
 
+  // Chọn nội dung khung chat: hội thoại đang mở, báo lỗi khi không tải được người đối diện, hoặc màn hình chào
+  const renderChat = () => {
+    if (activePeer && user) return <ChatWindow key={activePeer.id} peer={activePeer} currentUser={user} />
+    if (peerFromProfile.isError) return <p className="flex h-full items-center justify-center px-6 text-sm text-danger">{getErrorMessage(peerFromProfile.error)}</p>
+    return <EmptyChatState onStart={() => setActiveTab('chats')} />
+  }
+
   // ProtectedRoute đã chặn người chưa đăng nhập, dòng này chỉ để thu hẹp kiểu dữ liệu
   if (!user) return null
 
@@ -56,12 +63,9 @@ export function ChatPage() {
     <MainLayout
       sidebar={<SideMenu activeTab={activeTab} onTabChange={setActiveTab} theme={theme} onToggleTheme={toggleTheme} user={user} onLogout={logout} notificationCount={unreadCount} />}
       panel={renderPanel()}
+      isChatOpen={activeTab === 'chats' && Boolean(activePeer)}
     >
-      {activePeer ? (
-        <ChatWindow key={activePeer.id} peer={activePeer} currentUser={user} />
-      ) : (
-        <EmptyChatState onStart={() => setActiveTab('chats')} />
-      )}
+      {renderChat()}
     </MainLayout>
   )
 }

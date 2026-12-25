@@ -35,6 +35,7 @@ export const ENDPOINTS = {
     history: (peerId: string) => `/messages/${peerId}`,
     send: (peerId: string) => `/messages/send/${peerId}`,
     read: (peerId: string) => `/messages/read/${peerId}`,
+    search: (peerId: string) => `/messages/search/${peerId}`,
     react: (messageId: string) => `/messages/react/${messageId}`,
     pin: (messageId: string) => `/messages/pinned/${messageId}`,
     revokeBoth: (messageId: string) => `/messages/revoke/both/${messageId}`,

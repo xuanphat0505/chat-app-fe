@@ -43,20 +43,22 @@ export function MessageBubble({ id, direction, senderName, avatarUrl, time, seen
 
   return (
     <div id={id} className={cn('flex flex-col gap-2', isOut ? 'items-end' : 'items-start')}>
-      <div className="group flex max-w-[80%] items-center gap-1">
+      <div className={cn('group flex max-w-[80%] items-center gap-1', Boolean(reactions) && 'mb-3')}>
         {isOut && actions}
-        <div
-          className={cn(
-            'min-w-0 break-words',
-            !plain && 'rounded-sm px-5 py-3 text-sm',
-            !plain && (isOut ? 'bg-bubble-out text-emphasis' : 'bg-bubble-in text-text shadow-card'),
-          )}
-        >
-          {children}
+        <div className="relative min-w-0">
+          <div
+            className={cn(
+              'wrap-break-word',
+              !plain && 'rounded-sm px-5 py-3 text-sm',
+              !plain && (isOut ? 'bg-bubble-out text-emphasis' : 'bg-bubble-in text-text shadow-card'),
+            )}
+          >
+            {children}
+          </div>
+          {reactions && <div className="absolute -bottom-3 right-2">{reactions}</div>}
         </div>
         {!isOut && actions}
       </div>
-      {reactions}
       {localStatus ? (
         <div className="text-xs text-text">
           <LocalStatus status={localStatus} progress={uploadProgress} onRetry={onRetry} />

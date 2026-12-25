@@ -1,5 +1,6 @@
 import type { InfiniteData, QueryClient } from '@tanstack/react-query'
 import type { ApiStatus, ApiUser } from '@/types/auth'
+import type { ApiChatInfo } from '@/types/chatInfo'
 import type { ApiChatListUpdate, ApiChatUser, ApiRecentChat } from '@/types/conversation'
 import type { Message, MessagesPage } from '@/types/message'
 import { chatKeys } from './queryKeys'
@@ -81,6 +82,11 @@ export function markConversationRead(queryClient: QueryClient, peerId: string) {
 // Đánh dấu mọi tin mình đã gửi trong hội thoại là đã được xem
 export function markSentMessagesRead(queryClient: QueryClient, peerId: string) {
   updatePages(queryClient, peerId, (pages) => pages.map((page) => ({ ...page, messages: page.messages.map((item) => (item.senderId === peerId ? item : { ...item, isRead: true })) })))
+}
+
+// Ghi nhận người kia vừa chặn hoặc bỏ chặn mình vào thông tin hội thoại đang cache
+export function setBlockedByPeer(queryClient: QueryClient, peerId: string, isBlocked: boolean) {
+  queryClient.setQueryData<ApiChatInfo>(chatKeys.info(peerId), (info) => (info ? { ...info, isBlockedByReceiver: isBlocked } : info))
 }
 
 // Cập nhật trạng thái hiện diện của một người trong danh sách hội thoại và hồ sơ đang cache

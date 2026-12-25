@@ -1,4 +1,5 @@
 import type { ApiStatus, ApiUser, UpdateInfoPayload } from '@/types/auth'
+import type { ApiChatInfo } from '@/types/chatInfo'
 import type { ApiSearchedUser } from '@/types/contact'
 import { apiClient } from './client'
 import { ENDPOINTS } from './endpoints'
@@ -24,7 +25,12 @@ export const userApi = {
     body.append('avatar', file)
     const { data } = await apiClient.put<{ success: boolean; data: { avatar: string } }>(ENDPOINTS.user.updateAvatar, body)
     return data.data.avatar
-  },  // Lấy hồ sơ của một người trong danh bạ
+  },  // Lấy thông tin hội thoại với một liên hệ: hồ sơ, có bị họ chặn không và các tệp đã chia sẻ
+  async getChatInfo(userId: string) {
+    const { data } = await apiClient.get<{ success: boolean; data: ApiChatInfo }>(ENDPOINTS.user.receiver(userId))
+    return data.data
+  },
+  // Lấy hồ sơ của một người trong danh bạ
   async getContactProfile(userId: string) {
     const { data } = await apiClient.get<{ success: boolean; data: { receiver: ApiUser } }>(ENDPOINTS.user.receiver(userId))
     return data.data.receiver

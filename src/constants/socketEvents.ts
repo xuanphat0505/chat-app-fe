@@ -14,6 +14,8 @@ export const SOCKET_EVENTS = {
   reactMessage: 'reactMessage',
   revokeMessage: 'revokeMessage',
   pinnedMessage: 'pinnedMessage',
+  blockedByUser: 'blockedByUser',
+  unblockedByUser: 'unblockedByUser',
 } as const
 
 // Tên các sự kiện client gửi lên server
