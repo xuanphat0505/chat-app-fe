@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, type UIEvent } from 'react'
 import { DateSeparator } from '@/components/molecules'
+import { useCall } from '@/hooks/useCall'
 import type { MessageActionHandlers } from '@/queries'
 import type { Message } from '@/types/message'
 import type { User } from '@/types/user'
@@ -23,6 +24,7 @@ const LOAD_MORE_THRESHOLD = 80
 
 // Danh sách tin nhắn chia theo ngày, tự cuộn xuống cuối khi có tin mới và tải thêm tin cũ khi cuộn lên đầu mà giữ nguyên vị trí đang đọc
 export function MessageList({ messages, currentUser, peer, hasMore = false, isLoadingMore = false, onLoadMore, onRetry, actions }: MessageListProps) {
+  const { startCall } = useCall()
   const containerRef = useRef<HTMLDivElement>(null)
   const heightBeforeLoadRef = useRef<number | null>(null)
   const lastIdRef = useRef<string | null>(null)
@@ -73,6 +75,7 @@ export function MessageList({ messages, currentUser, peer, hasMore = false, isLo
                 showInfo={isClusterEnd}
                 actions={actions}
                 onRetry={onRetry}
+                onRedial={(isVideo) => startCall(peer, isVideo)}
               />
             )
           })}

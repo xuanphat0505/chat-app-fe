@@ -15,10 +15,11 @@ interface MessageItemProps {
   showInfo: boolean
   actions: MessageActionHandlers
   onRetry?: (message: Message) => void
+  onRedial?: (isVideo: boolean) => void
 }
 
 // Một tin nhắn hoàn chỉnh: bong bóng, thanh thao tác và cảm xúc; tin đang gửi hoặc gửi lỗi chưa có trên server nên không có thao tác
-export function MessageItem({ message, currentUserId, senderName, peerName, avatarUrl, showInfo, actions, onRetry }: MessageItemProps) {
+export function MessageItem({ message, currentUserId, senderName, peerName, avatarUrl, showInfo, actions, onRetry, onRedial }: MessageItemProps) {
   const isOut = message.senderId === currentUserId
   const isSaved = !message.localStatus
   const canCopy = Boolean(message.text) && !message.isRevoked
@@ -65,7 +66,7 @@ export function MessageItem({ message, currentUserId, senderName, peerName, avat
         ) : undefined
       }
     >
-      <MessageContent message={message} />
+      <MessageContent message={message} isOut={isOut} onRedial={onRedial} />
     </MessageBubble>
   )
 }

@@ -51,6 +51,7 @@ export function MessageBubble({ id, direction, senderName, avatarUrl, time, seen
             className={cn(
               'wrap-break-word',
               !plain && 'rounded-sm px-5 py-3 text-sm',
+              !plain && showInfo && (isOut ? 'rounded-br-none' : 'rounded-bl-none'),
               !plain && (isOut ? 'bg-bubble-out text-emphasis' : 'bg-bubble-in text-text shadow-card'),
             )}
           >

@@ -1,6 +1,5 @@
-import { AttachmentCard, ImageGrid } from '@/components/molecules'
+import { AttachmentCard, CallMessageCard, ImageGrid } from '@/components/molecules'
 import type { Message } from '@/types/message'
-import { describeCall } from '@/utils/describeCall'
 
 // Vẽ phần tệp đính kèm của tin: lưới ảnh hoặc danh sách thẻ tệp, bấm tải sẽ mở tệp ở tab mới
 function Attachments({ message }: { message: Message }) {
@@ -15,9 +14,9 @@ function Attachments({ message }: { message: Message }) {
 }
 
 // Vẽ nội dung một tin nhắn theo loại: thu hồi, cuộc gọi, hoặc văn bản kèm ảnh và tệp nếu có
-export function MessageContent({ message }: { message: Message }) {
+export function MessageContent({ message, isOut, onRedial }: { message: Message; isOut: boolean; onRedial?: (isVideo: boolean) => void }) {
   if (message.isRevoked) return <span className="italic">Tin nhắn đã được thu hồi</span>
-  if (message.kind === 'call' && message.call) return <span>{describeCall(message.call)}</span>
+  if (message.kind === 'call' && message.call) return <CallMessageCard isVideo={message.call.isVideo} status={message.call.status} durationSec={message.call.durationSec} isOut={isOut} onRedial={onRedial && (() => onRedial(message.call!.isVideo))} />
   const hasFiles = (message.kind === 'image' || message.kind === 'file') && message.files.length > 0
   return (
     <div className="flex flex-col gap-2">
