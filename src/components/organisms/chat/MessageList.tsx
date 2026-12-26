@@ -1,6 +1,8 @@
 import { useLayoutEffect, useRef, type UIEvent } from 'react'
 import { DateSeparator } from '@/components/molecules'
+import { CHAT_BACKGROUND_OPTIONS } from '@/constants/appearanceOptions'
 import { useCall } from '@/hooks/useCall'
+import { useTheme } from '@/hooks/useTheme'
 import type { MessageActionHandlers } from '@/queries'
 import type { Message } from '@/types/message'
 import type { User } from '@/types/user'
@@ -25,6 +27,8 @@ const LOAD_MORE_THRESHOLD = 80
 // Danh sách tin nhắn chia theo ngày, tự cuộn xuống cuối khi có tin mới và tải thêm tin cũ khi cuộn lên đầu mà giữ nguyên vị trí đang đọc
 export function MessageList({ messages, currentUser, peer, hasMore = false, isLoadingMore = false, onLoadMore, onRetry, actions }: MessageListProps) {
   const { startCall } = useCall()
+  const { chatBackground } = useTheme()
+  const backgroundStyle = CHAT_BACKGROUND_OPTIONS.find((option) => option.id === chatBackground)?.style
   const containerRef = useRef<HTMLDivElement>(null)
   const heightBeforeLoadRef = useRef<number | null>(null)
   const lastIdRef = useRef<string | null>(null)
@@ -56,7 +60,7 @@ export function MessageList({ messages, currentUser, peer, hasMore = false, isLo
   }
 
   return (
-    <div ref={containerRef} onScroll={handleScroll} className="flex flex-1 flex-col gap-6 overflow-y-auto px-6 py-6">
+    <div ref={containerRef} onScroll={handleScroll} style={backgroundStyle} className="flex flex-1 flex-col gap-6 overflow-y-auto px-6 py-6">
       {isLoadingMore && <p className="text-center text-xs text-text">Đang tải tin cũ...</p>}
       {groupMessagesByDay(messages).map((group) => (
         <div key={group.dayKey} className="flex flex-col gap-3">

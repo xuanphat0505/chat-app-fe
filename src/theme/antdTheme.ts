@@ -34,9 +34,9 @@ const MODE_TOKEN: Record<Theme, ThemeConfig['token']> = {
 }
 
 // Tạo cấu hình theme antd theo chế độ sáng hoặc tối
-export function getAntdTheme(theme: Theme): ThemeConfig {
+export function getAntdTheme(theme: Theme, primaryColor: string): ThemeConfig {
   return {
     algorithm: theme === 'dark' ? antdTheme.darkAlgorithm : antdTheme.defaultAlgorithm,
-    token: { ...BASE_TOKEN, ...MODE_TOKEN[theme] },
+    token: { ...BASE_TOKEN, colorPrimary: primaryColor, ...MODE_TOKEN[theme] },
   }
 }
