@@ -1,5 +1,6 @@
 export { ThemeProvider } from './ThemeProvider'
 export { AuthProvider } from './AuthProvider'
+export { CallProvider } from './CallProvider'
 export { ChatSocketSync } from './ChatSocketSync'
 export { ChatUiProvider } from './ChatUiProvider'
 export { NotificationsProvider } from './NotificationsProvider'

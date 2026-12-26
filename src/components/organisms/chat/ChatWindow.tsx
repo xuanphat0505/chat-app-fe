@@ -1,6 +1,7 @@
 import { message as toast } from 'antd'
 import { useState } from 'react'
 import { PinnedBar, TypingIndicator } from '@/components/molecules'
+import { useCall } from '@/hooks/useCall'
 import { useChatUi } from '@/hooks/useChatUi'
 import { useTypingEmitter } from '@/hooks/useTypingEmitter'
 import { useBlockedUsersQuery, useChatInfoQuery, useConversationsQuery, useMarkConversationRead, useMessageActions, useMessagesQuery, useSendMessageMutation, useToggleBlockMutation } from '@/queries'
@@ -25,6 +26,7 @@ export function ChatWindow({ peer, currentUser }: ChatWindowProps) {
   const history = useMessagesQuery(peer.id)
   const { send, retry } = useSendMessageMutation(peer.id)
   const { typingPeerIds, openConversation } = useChatUi()
+  const { startCall } = useCall()
   const { notifyTyping, stopTyping } = useTypingEmitter(peer.id)
   const conversations = useConversationsQuery()
   const actions = useMessageActions(currentUser.id)
@@ -88,7 +90,7 @@ export function ChatWindow({ peer, currentUser }: ChatWindowProps) {
 
   return (
     <div className="flex h-full flex-col">
-      <ChatTopbar peer={peer} onSearch={() => setIsSearching((value) => !value)} onInfo={handleOpenInfo} onBack={() => openConversation(null)} />
+      <ChatTopbar peer={peer} onVoiceCall={() => startCall(peer, false)} onVideoCall={() => startCall(peer, true)} onSearch={() => setIsSearching((value) => !value)} onInfo={handleOpenInfo} onBack={() => openConversation(null)} />
       {isSearching && <ChatSearchPanel peer={peer} currentUserId={currentUser.id} onSelect={jumpToMessage} onClose={() => setIsSearching(false)} />}
       <PinnedBar items={pinnedItems} onJump={jumpToMessage} onUnpin={(messageId) => pinned.forEach((item) => item.id === messageId && actions.togglePin(item))} />
       {renderBody()}

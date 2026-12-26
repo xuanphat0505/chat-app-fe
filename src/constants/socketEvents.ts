@@ -16,10 +16,19 @@ export const SOCKET_EVENTS = {
   pinnedMessage: 'pinnedMessage',
   blockedByUser: 'blockedByUser',
   unblockedByUser: 'unblockedByUser',
+  callUser: 'callUser',
+  callStarted: 'callStarted',
+  answerCall: 'answerCall',
+  callEnded: 'callEnded',
+  callFailed: 'callFailed',
 } as const
 
 // Tên các sự kiện client gửi lên server
 export const SOCKET_EMIT = {
   typing: 'typing',
   stopTyping: 'stopTyping',
+  callUser: 'callUser',
+  answerCall: 'answerCall',
+  rejectCall: 'rejectCall',
+  endCall: 'endCall',
 } as const

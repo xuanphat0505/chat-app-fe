@@ -2,6 +2,7 @@ import { message } from 'antd'
 import { useQueryClient } from '@tanstack/react-query'
 import { useEffect } from 'react'
 import { SOCKET_EVENTS } from '@/constants/socketEvents'
+import { useAuth } from '@/hooks/useAuth'
 import { useChatUi } from '@/hooks/useChatUi'
 import { useSocket } from '@/hooks/useSocket'
 import { useSocketEvent } from '@/hooks/useSocketEvent'
@@ -14,7 +15,7 @@ import { buildPreviewText } from '@/utils/mapConversation'
 import { mapMessage, mapReactions } from '@/utils/mapMessage'
 
 // Tin nhắn đến qua socket: người gửi được populate đầy đủ
-type IncomingMessage = ApiMessage & { senderId: ApiChatUser; content?: string | null }
+type IncomingMessage = ApiMessage & { senderId: ApiChatUser; receiverId?: ApiChatUser; content?: string | null }
 
 // Server lúc gửi tin phát stopTyping với id thuần, lúc người dùng ngừng gõ lại phát { senderId }, nhận cả hai dạng
 function readSenderId(payload: string | { senderId: string }) {
@@ -26,11 +27,18 @@ export function ChatSocketSync() {
   const queryClient = useQueryClient()
   const socket = useSocket()
   const { activePeerId, setPeerTyping } = useChatUi()
+  const myId = useAuth().user?.id
 
-  // Tin mới: thêm vào lịch sử nếu đã tải, hội thoại không đang mở thì hiện thông báo nhỏ
+  // Tin mới: thêm vào lịch sử nếu đã tải, hội thoại không đang mở thì hiện thông báo nhỏ; tin cuộc gọi đến cả hai phía nên tin do mình gửi thuộc hội thoại với người nhận, và làm mới danh sách hội thoại cùng lịch sử cuộc gọi
   useSocketEvent<IncomingMessage>(SOCKET_EVENTS.sendMessage, (incoming) => {
-    const peerId = incoming.senderId._id
+    const isOwn = incoming.senderId._id === myId
+    const peerId = isOwn && incoming.receiverId ? incoming.receiverId._id : incoming.senderId._id
     upsertMessage(queryClient, peerId, mapMessage(incoming))
+    if (incoming.type === 'call') {
+      queryClient.invalidateQueries({ queryKey: chatKeys.conversations })
+      queryClient.invalidateQueries({ queryKey: chatKeys.callHistory })
+    }
+    if (isOwn || incoming.type === 'call') return
     setPeerTyping(peerId, false)
     if (peerId !== activePeerId) message.info(`${incoming.senderId.username}: ${buildPreviewText({ ...incoming, content: incoming.content ?? null }, false)}`)
   })
