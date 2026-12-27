@@ -3,6 +3,7 @@ import { userApi } from '@/apis/userApi'
 import { MIN_SEARCH_LENGTH, SEARCH_DEBOUNCE_MS } from '@/constants/contact'
 import type { SearchedUser } from '@/types/contact'
 import { getErrorMessage } from '@/utils/getErrorMessage'
+import { mapSearchedUser } from '@/utils/mappers'
 
 // Kết quả của một lần tìm, gắn với từ khóa đã dùng để biết kết quả còn khớp ô nhập hay không
 interface SearchOutcome {
@@ -24,7 +25,7 @@ export function useUserSearch(keyword: string) {
       userApi
         .searchUsers(trimmed)
         .then((list) => {
-          const users = list.map((user) => ({ id: user._id, name: user.username, avatarUrl: user.avatar, isFriend: user.isFriend, isPending: user.isPending }))
+          const users = list.map(mapSearchedUser)
           if (isActive) setOutcome({ keyword: trimmed, users, error: null })
         })
         .catch((err) => isActive && setOutcome({ keyword: trimmed, users: [], error: getErrorMessage(err) }))

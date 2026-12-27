@@ -1,12 +1,24 @@
 import { message, Spin } from 'antd'
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { contactApi } from '@/apis/contactApi'
-import { Button } from '@/components/atoms'
-import { SearchInput, SearchResultItem } from '@/components/molecules'
+import { Avatar, Button } from '@/components/atoms'
+import { SearchInput } from '@/components/molecules'
 import { MIN_SEARCH_LENGTH } from '@/constants/contact'
 import { useUserSearch } from '@/hooks/useUserSearch'
 import type { SearchedUser } from '@/types/contact'
 import { getErrorMessage } from '@/utils/getErrorMessage'
+
+// Một người trong kết quả tìm kiếm, nút hành động nằm bên phải
+function SearchResultItem({ name, avatarUrl, action }: { name: string; avatarUrl?: string; action: ReactNode }) {
+  return (
+    <div className="flex items-center gap-3 py-2">
+      <Avatar name={name} src={avatarUrl} size="sm" />
+      <span className="flex-1 truncate text-sm font-medium text-emphasis">{name}</span>
+      {action}
+    </div>
+  )
+}
+
 
 // Tìm người theo tên và gửi lời mời kết bạn ngay từ danh sách kết quả
 export function AddBySearch() {

@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { messageApi } from '@/apis/messageApi'
 import { useAuth } from '@/hooks/useAuth'
 import type { Message, PendingAttachment } from '@/types/message'
-import { mapMessage } from '@/utils/mapMessage'
+import { mapMessage } from '@/utils/mappers'
 import { patchMessage, replaceMessage, upsertMessage } from './chatCache'
 import { chatKeys } from './queryKeys'
 

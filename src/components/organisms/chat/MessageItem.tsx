@@ -2,7 +2,7 @@ import { message as toast } from 'antd'
 import { MessageActions, MessageBubble, MessageReactions } from '@/components/molecules'
 import type { MessageActionHandlers } from '@/queries'
 import type { Message } from '@/types/message'
-import { formatMessageTime } from '@/utils/formatMessageTime'
+import { formatMessageTime } from '@/utils/formatters'
 import { getMessageElementId } from '@/utils/scrollToMessage'
 import { MessageContent } from './MessageContent'
 

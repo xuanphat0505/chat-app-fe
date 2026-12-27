@@ -1,8 +1,8 @@
 import { Modal, Spin, message } from 'antd'
 import { Plus } from 'lucide-react'
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import { IconButton } from '@/components/atoms'
-import { ContactGroupSection, ContactItem, SearchInput } from '@/components/molecules'
+import { ContactItem, SearchInput } from '@/components/molecules'
 import { SOCKET_EVENTS } from '@/constants/socketEvents'
 import { useContacts } from '@/hooks/useContacts'
 import { useSocketEvent } from '@/hooks/useSocketEvent'
@@ -10,6 +10,16 @@ import type { Contact } from '@/types/contact'
 import { getErrorMessage } from '@/utils/getErrorMessage'
 import { AddContactModal } from './AddContactModal'
 import { ContactDetailModal } from './ContactDetailModal'
+
+// Một nhóm liên hệ có chữ cái đầu kèm đường kẻ ngăn phía dưới
+function ContactGroupSection({ letter, children }: { letter: string; children: ReactNode }) {
+  return (
+    <section className="px-6 pb-4">
+      <h3 className="border-b border-line pb-2 text-sm font-semibold text-primary">{letter}</h3>
+      {children}
+    </section>
+  )
+}
 
 interface ContactsPanelProps {
   onOpenChat: (contactId: string) => void

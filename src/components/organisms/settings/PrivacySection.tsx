@@ -1,8 +1,41 @@
-import { Toggle } from '@/components/atoms'
+import { Avatar, Button, Toggle } from '@/components/atoms'
 import { SectionHeader, SettingRow } from '@/components/molecules'
 import { usePrivacySettings } from '@/hooks/usePrivacySettings'
+import { useBlockedUsersQuery } from '@/queries/useBlockedUsersQuery'
+import { usePeerQuery } from '@/queries/usePeerQuery'
+import { useToggleBlockMutation } from '@/queries/useToggleBlockMutation'
 import type { PrivacySettings } from '@/types/privacy'
-import { BlockedUsersSection } from './BlockedUsersSection'
+
+// Một người đã chặn: ảnh, tên và nút bỏ chặn; hồ sơ chưa tải xong thì chỉ hiện nút để vẫn bỏ chặn được
+function BlockedUserRow({ userId }: { userId: string }) {
+  const { data: peer } = usePeerQuery(userId)
+  const unblock = useToggleBlockMutation(userId)
+
+  return (
+    <div className="flex items-center gap-3">
+      <Avatar name={peer?.name ?? ''} src={peer?.avatarUrl} size="sm" />
+      <p className="min-w-0 flex-1 truncate text-sm font-semibold text-emphasis">{peer?.name ?? 'Đang tải...'}</p>
+      <Button size="sm" variant="outline" loading={unblock.isPending} onClick={() => unblock.mutate()}>
+        Bỏ chặn
+      </Button>
+    </div>
+  )
+}
+
+// Danh sách người đã chặn: liệt kê từng người kèm nút bỏ chặn
+function BlockedUsersList() {
+  const { data: blockedIds = [] } = useBlockedUsersQuery()
+
+  if (blockedIds.length === 0) return <p className="text-sm text-text">Bạn chưa chặn ai</p>
+
+  return (
+    <div className="flex flex-col gap-3">
+      {blockedIds.map((id) => (
+        <BlockedUserRow key={id} userId={id} />
+      ))}
+    </div>
+  )
+}
 
 interface PrivacyOption {
   key: keyof PrivacySettings
@@ -35,7 +68,7 @@ export function PrivacySection() {
       </div>
       <div className="flex flex-col gap-3">
         <SectionHeader title="Người đã chặn" />
-        <BlockedUsersSection />
+        <BlockedUsersList />
       </div>
     </div>
   )

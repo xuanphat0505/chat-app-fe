@@ -1,7 +1,6 @@
 export { AttachmentCard } from './AttachmentCard'
 export { CallMessageCard } from './CallMessageCard'
 export { ConversationItem } from './ConversationItem'
-export { DateSeparator } from './DateSeparator'
 export { ImageGrid } from './ImageGrid'
 export { MessageBubble } from './MessageBubble'
 export { PendingAttachments } from './PendingAttachments'

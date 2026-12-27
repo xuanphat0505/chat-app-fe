@@ -1,14 +1,25 @@
 import { useLayoutEffect, useRef, type UIEvent } from 'react'
-import { DateSeparator } from '@/components/molecules'
 import { CHAT_BACKGROUND_OPTIONS } from '@/constants/appearanceOptions'
 import { useCall } from '@/hooks/useCall'
 import { useTheme } from '@/hooks/useTheme'
 import type { MessageActionHandlers } from '@/queries'
 import type { Message } from '@/types/message'
 import type { User } from '@/types/user'
-import { formatDayLabel } from '@/utils/formatDayLabel'
+import { formatDayLabel } from '@/utils/formatters'
 import { groupMessagesByDay } from '@/utils/groupMessages'
 import { MessageItem } from './MessageItem'
+
+// Dòng phân cách giữa các ngày trong khung chat
+function DateSeparator({ label }: { label: string }) {
+  return (
+    <div className="flex items-center gap-3 text-xs text-text">
+      <span className="h-px flex-1 bg-line" />
+      <span>{label}</span>
+      <span className="h-px flex-1 bg-line" />
+    </div>
+  )
+}
+
 
 interface MessageListProps {
   messages: Message[]

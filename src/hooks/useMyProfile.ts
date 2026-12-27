@@ -1,28 +1,17 @@
-import { useEffect, useState } from 'react'
-import { userApi } from '@/apis/userApi'
+import { useQueryClient } from '@tanstack/react-query'
+import { useMeQuery } from '@/queries/useMeQuery'
+import { chatKeys } from '@/queries/queryKeys'
 import type { ApiUser } from '@/types/auth'
-import type { UserProfile } from '@/types/profile'
 import { getErrorMessage } from '@/utils/getErrorMessage'
-import { mapApiProfile } from '@/utils/mapApiProfile'
+import { mapApiProfile } from '@/utils/mappers'
 
-// Tải hồ sơ của người đang đăng nhập từ server khi panel được mở
+// Hồ sơ của người đang đăng nhập, dùng chung cache với các nơi khác nên mở lại panel là hiện ngay và tự làm mới nền
 export function useMyProfile() {
-  const [profile, setProfile] = useState<UserProfile | null>(null)
-  const [error, setError] = useState<string | null>(null)
+  const queryClient = useQueryClient()
+  const { data, error, isPending } = useMeQuery()
 
-  useEffect(() => {
-    let isActive = true
-    userApi
-      .getMe()
-      .then((apiUser) => isActive && setProfile(mapApiProfile(apiUser)))
-      .catch((err) => isActive && setError(getErrorMessage(err)))
-    return () => {
-      isActive = false
-    }
-  }, [])
+  // Ghi đè hồ sơ trong cache bằng dữ liệu mới từ server sau khi chỉnh sửa, mọi nơi đang dùng sẽ đổi theo
+  const applyApiUser = (apiUser: ApiUser) => queryClient.setQueryData(chatKeys.me, apiUser)
 
-  // Ghi đè hồ sơ đang hiển thị bằng dữ liệu mới từ server sau khi chỉnh sửa
-  const applyApiUser = (apiUser: ApiUser) => setProfile(mapApiProfile(apiUser))
-
-  return { profile, error, isLoading: !profile && !error, applyApiUser }
+  return { profile: data ? mapApiProfile(data) : null, error: !data && error ? getErrorMessage(error) : null, isLoading: isPending, applyApiUser }
 }

@@ -3,7 +3,7 @@ import { useCallback } from 'react'
 import { messageApi } from '@/apis/messageApi'
 import { useAuth } from '@/hooks/useAuth'
 import type { ApiRecentChat } from '@/types/conversation'
-import { mapConversation } from '@/utils/mapConversation'
+import { mapConversation } from '@/utils/mappers'
 import { chatKeys } from './queryKeys'
 
 // Tải danh sách hội thoại gần đây, dữ liệu trong cache giữ dạng server trả về và được đổi sang kiểu giao diện ở bước select

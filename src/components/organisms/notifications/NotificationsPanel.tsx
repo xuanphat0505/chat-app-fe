@@ -4,7 +4,7 @@ import { Button } from '@/components/atoms'
 import { NotificationItem } from '@/components/molecules'
 import { useNotifications } from '@/hooks/useNotifications'
 import type { AppNotification } from '@/types/notification'
-import { formatRelativeTime } from '@/utils/formatRelativeTime'
+import { formatRelativeTime } from '@/utils/formatters'
 import { getErrorMessage } from '@/utils/getErrorMessage'
 
 // Panel thông báo ở cột giữa: lời mời kết bạn có nút trả lời, cuộc gọi nhỡ và thông báo hệ thống

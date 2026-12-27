@@ -6,7 +6,7 @@ import { Avatar } from '@/components/atoms'
 import { InfoRow } from '@/components/molecules'
 import type { UserProfile } from '@/types/profile'
 import { getErrorMessage } from '@/utils/getErrorMessage'
-import { mapApiProfile } from '@/utils/mapApiProfile'
+import { mapApiProfile } from '@/utils/mappers'
 
 interface ContactDetailModalProps {
   contactId: string

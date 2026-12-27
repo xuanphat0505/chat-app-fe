@@ -1,6 +1,6 @@
 import { Phone, PhoneMissed, Video, VideoOff } from 'lucide-react'
 import { cn } from '@/utils/cn'
-import { formatDuration } from '@/utils/formatDuration'
+import { formatDuration } from '@/utils/formatters'
 
 interface CallMessageCardProps {
   isVideo: boolean

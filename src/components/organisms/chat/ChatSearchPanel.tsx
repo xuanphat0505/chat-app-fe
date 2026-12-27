@@ -6,7 +6,7 @@ import { SEARCH_DEBOUNCE_MS } from '@/constants/contact'
 import { useDebouncedValue } from '@/hooks/useDebouncedValue'
 import { useSearchMessagesQuery } from '@/queries'
 import type { User } from '@/types/user'
-import { formatDayLabel } from '@/utils/formatDayLabel'
+import { formatDayLabel } from '@/utils/formatters'
 import { getErrorMessage } from '@/utils/getErrorMessage'
 import { splitByKeyword } from '@/utils/splitByKeyword'
 

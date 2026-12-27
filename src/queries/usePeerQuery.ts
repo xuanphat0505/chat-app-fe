@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { userApi } from '@/apis/userApi'
-import { mapApiUser } from '@/utils/mapApiUser'
+import { mapApiUser } from '@/utils/mappers'
 import { chatKeys } from './queryKeys'
 
 // Tải hồ sơ của người đối diện, dùng khi mở hội thoại chưa có trong danh sách (chưa từng nhắn tin)

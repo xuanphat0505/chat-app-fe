@@ -3,7 +3,7 @@ import { Track } from 'livekit-client'
 import { useCallTimer } from '@/hooks/useCallTimer'
 import { usePeerMicMuted } from '@/hooks/usePeerMicMuted'
 import type { CallPeer } from '@/types/call'
-import { formatDuration } from '@/utils/formatDuration'
+import { formatDuration } from '@/utils/formatters'
 import { CallControls } from './CallControls'
 import { CallStage } from './CallStage'
 
