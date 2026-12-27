@@ -3,6 +3,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useEffect } from 'react'
 import { SOCKET_EVENTS } from '@/constants/socketEvents'
 import { useAuth } from '@/hooks/useAuth'
+import { useDoNotDisturb } from '@/hooks/useDoNotDisturb'
 import { useChatUi } from '@/hooks/useChatUi'
 import { useSocket } from '@/hooks/useSocket'
 import { useSocketEvent } from '@/hooks/useSocketEvent'
@@ -27,6 +28,7 @@ export function ChatSocketSync() {
   const socket = useSocket()
   const { activePeerId, setPeerTyping } = useChatUi()
   const myId = useAuth().user?.id
+  const isDoNotDisturb = useDoNotDisturb()
 
   // Tin mới: thêm vào lịch sử nếu đã tải, hội thoại không đang mở thì hiện thông báo nhỏ; tin cuộc gọi đến cả hai phía nên tin do mình gửi thuộc hội thoại với người nhận, và làm mới danh sách hội thoại cùng lịch sử cuộc gọi
   useSocketEvent<IncomingMessage>(SOCKET_EVENTS.sendMessage, (incoming) => {
@@ -39,7 +41,7 @@ export function ChatSocketSync() {
     }
     if (isOwn || incoming.type === 'call') return
     setPeerTyping(peerId, false)
-    if (peerId !== activePeerId) message.info(`${incoming.senderId.username}: ${buildPreviewText({ ...incoming, content: incoming.content ?? null }, false)}`)
+    if (peerId !== activePeerId && !isDoNotDisturb) message.info(`${incoming.senderId.username}: ${buildPreviewText({ ...incoming, content: incoming.content ?? null }, false)}`)
   })
 
   // Tin cuối và số chưa đọc của hội thoại thay đổi

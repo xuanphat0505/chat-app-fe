@@ -6,7 +6,7 @@ import { STORAGE_KEYS } from '@/constants/app'
 import type { ApiUser, LoginResponse, LoginResult, RegisterPayload } from '@/types/auth'
 import type { User, UserStatus } from '@/types/user'
 import { getDeviceId } from '@/utils/deviceId'
-import { mapApiUser, toApiStatus } from '@/utils/mappers'
+import { mapMyUser, toApiStatus } from '@/utils/mappers'
 import { AuthContext } from './authContext'
 
 // Đọc người dùng đã lưu từ localStorage, trả về null nếu chưa có hoặc dữ liệu hỏng
@@ -43,7 +43,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (!response.data) throw new Error('Phản hồi đăng nhập không hợp lệ')
       const { accessToken, ...apiUser } = response.data
       setAccessToken(accessToken)
-      saveUser(mapApiUser(apiUser))
+      saveUser(mapMyUser(apiUser))
     },
     [saveUser],
   )
@@ -54,7 +54,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!readStoredUser()) return
     refreshAccessToken()
       .then(() => userApi.getMe())
-      .then((apiUser) => saveUser(mapApiUser(apiUser)))
+      .then((apiUser) => saveUser(mapMyUser(apiUser)))
       .catch(clearSession)
       .finally(() => setIsInitializing(false))
     return () => setUnauthorizedHandler(null)
@@ -110,12 +110,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [user, saveUser],
   )
 
+  // Ghi trạng thái do server xác nhận vào người dùng hiện tại và localStorage, không gọi server
+  const syncStatus = useCallback((status: UserStatus) => {
+    setUser((current) => {
+      if (!current || current.status === status) return current
+      const next = { ...current, status }
+      localStorage.setItem(STORAGE_KEYS.authUser, JSON.stringify(next))
+      return next
+    })
+  }, [])
+
   // Cập nhật người dùng đang đăng nhập từ hồ sơ mới của server, dùng sau khi chỉnh sửa hồ sơ
-  const updateUser = useCallback((apiUser: ApiUser) => saveUser(mapApiUser(apiUser)), [saveUser])
+  const updateUser = useCallback((apiUser: ApiUser) => saveUser(mapMyUser(apiUser)), [saveUser])
 
   const value = useMemo(
-    () => ({ user, isInitializing, login, verifyOtp, register, logout, updateUser, changeStatus }),
-    [user, isInitializing, login, verifyOtp, register, logout, updateUser, changeStatus],
+    () => ({ user, isInitializing, login, verifyOtp, register, logout, updateUser, changeStatus, syncStatus }),
+    [user, isInitializing, login, verifyOtp, register, logout, updateUser, changeStatus, syncStatus],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

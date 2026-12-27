@@ -12,6 +12,8 @@ export interface ApiUser {
   slogan?: string
   blockedUsers?: string[]
   status?: ApiStatus
+  // Lựa chọn hiện diện của chính mình (kể cả Ẩn), chỉ có trong hồ sơ của chính mình
+  presencePreference?: Exclude<ApiStatus, 'offline'>
 }
 
 // Dữ liệu chỉnh sửa hồ sơ gửi lên server
