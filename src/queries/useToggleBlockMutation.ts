@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { message } from 'antd'
 import { userApi } from '@/apis/userApi'
 import { getErrorMessage } from '@/utils/getErrorMessage'
-import { chatKeys } from './queryKeys'
+import { setBlockedByMe } from './chatCache'
 
 // Chặn hoặc bỏ chặn một người, kết quả server trả về được ghi vào danh sách đã chặn trong cache
 export function useToggleBlockMutation(peerId: string) {
@@ -10,7 +10,7 @@ export function useToggleBlockMutation(peerId: string) {
   return useMutation({
     mutationFn: () => userApi.toggleBlock(peerId),
     onSuccess: (blocked) => {
-      queryClient.setQueryData<string[]>(chatKeys.blockedUsers, (ids = []) => (blocked ? [...ids.filter((id) => id !== peerId), peerId] : ids.filter((id) => id !== peerId)))
+      setBlockedByMe(queryClient, peerId, blocked)
       message.success(blocked ? 'Đã chặn người này' : 'Đã bỏ chặn')
     },
     onError: (error) => message.error(getErrorMessage(error)),

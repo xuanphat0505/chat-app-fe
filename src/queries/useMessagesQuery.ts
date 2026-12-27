@@ -1,7 +1,7 @@
 import { useInfiniteQuery, type InfiniteData } from '@tanstack/react-query'
 import { messageApi } from '@/apis/messageApi'
 import type { Message, MessagesPage } from '@/types/message'
-import { mapMessage } from '@/utils/mapMessage'
+import { mapMessage } from '@/utils/mappers'
 import { chatKeys } from './queryKeys'
 
 // Gộp các trang (trang đầu là mới nhất) thành một danh sách từ cũ đến mới và bỏ tin trùng id

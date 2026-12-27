@@ -7,6 +7,15 @@ import { chatKeys } from './queryKeys'
 
 type MessagesData = InfiniteData<MessagesPage, number>
 
+// Ghi nhận mình vừa chặn hoặc bỏ chặn một người vào hồ sơ của mình trong cache, bỏ qua khi hồ sơ chưa được tải
+export function setBlockedByMe(queryClient: QueryClient, userId: string, blocked: boolean) {
+  queryClient.setQueryData<ApiUser>(chatKeys.me, (me) => {
+    if (!me) return me
+    const others = (me.blockedUsers ?? []).filter((id) => id !== userId)
+    return { ...me, blockedUsers: blocked ? [...others, userId] : others }
+  })
+}
+
 // Sửa danh sách tin của một trang bằng hàm biến đổi, bỏ qua khi hội thoại chưa có trong cache
 function updatePages(queryClient: QueryClient, peerId: string, update: (pages: MessagesPage[]) => MessagesPage[]) {
   queryClient.setQueryData<MessagesData>(chatKeys.messages(peerId), (data) => (data ? { ...data, pages: update(data.pages) } : data))

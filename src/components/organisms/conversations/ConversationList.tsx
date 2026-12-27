@@ -4,7 +4,7 @@ import { IconButton } from '@/components/atoms'
 import { useChatUi } from '@/hooks/useChatUi'
 import { ConversationItem, SearchInput, SectionHeader } from '@/components/molecules'
 import type { Conversation } from '@/types/conversation'
-import { formatConversationTime } from '@/utils/formatConversationTime'
+import { formatConversationTime } from '@/utils/formatters'
 
 interface ConversationListProps {
   conversations: Conversation[]

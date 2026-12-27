@@ -1,6 +1,6 @@
 import { Avatar as AntAvatar } from 'antd'
 import { cn } from '@/utils/cn'
-import { getInitials } from '@/utils/getInitials'
+import { getInitials } from '@/utils/formatters'
 
 type AvatarSize = 'xs' | 'sm' | 'md' | 'lg'
 

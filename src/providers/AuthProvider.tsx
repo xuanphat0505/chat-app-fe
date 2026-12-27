@@ -6,7 +6,7 @@ import { STORAGE_KEYS } from '@/constants/app'
 import type { ApiUser, LoginResponse, LoginResult, RegisterPayload } from '@/types/auth'
 import type { User, UserStatus } from '@/types/user'
 import { getDeviceId } from '@/utils/deviceId'
-import { mapApiUser, toApiStatus } from '@/utils/mapApiUser'
+import { mapApiUser, toApiStatus } from '@/utils/mappers'
 import { AuthContext } from './authContext'
 
 // Đọc người dùng đã lưu từ localStorage, trả về null nếu chưa có hoặc dữ liệu hỏng

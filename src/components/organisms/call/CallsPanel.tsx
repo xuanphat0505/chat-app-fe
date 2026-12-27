@@ -2,8 +2,7 @@ import { Spin } from 'antd'
 import { CallItem } from '@/components/molecules'
 import { useCall } from '@/hooks/useCall'
 import { useCallHistoryQuery } from '@/queries'
-import { formatConversationTime } from '@/utils/formatConversationTime'
-import { formatDuration } from '@/utils/formatDuration'
+import { formatConversationTime, formatDuration } from '@/utils/formatters'
 import { getErrorMessage } from '@/utils/getErrorMessage'
 
 // Panel lịch sử cuộc gọi ở cột giữa: mỗi dòng cho biết hướng gọi, giờ và thời lượng, bấm vào để gọi lại cùng loại cuộc gọi

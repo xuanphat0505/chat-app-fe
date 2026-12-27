@@ -6,7 +6,7 @@ import { STATUS_TEXT } from '@/constants/status'
 import type { ChatInfo } from '@/types/chatInfo'
 import type { Message } from '@/types/message'
 import type { User } from '@/types/user'
-import { describeMessage } from '@/utils/describeMessage'
+import { describeMessage } from '@/utils/formatters'
 import { getErrorMessage } from '@/utils/getErrorMessage'
 
 interface ChatInfoPanelProps {

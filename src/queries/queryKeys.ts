@@ -4,7 +4,8 @@ export const chatKeys = {
   messages: (peerId: string) => ['messages', peerId] as const,
   search: (peerId: string, keyword: string) => ['search', peerId, keyword] as const,
   info: (peerId: string) => ['chatInfo', peerId] as const,
-  blockedUsers: ['blockedUsers'] as const,
+  me: ['me'] as const,
+  contacts: ['contacts'] as const,
   peer: (peerId: string) => ['peer', peerId] as const,
   callHistory: ['callHistory'] as const,
 }

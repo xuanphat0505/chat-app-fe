@@ -3,7 +3,7 @@ import { message as toast } from 'antd'
 import { messageApi } from '@/apis/messageApi'
 import type { Message } from '@/types/message'
 import { getErrorMessage } from '@/utils/getErrorMessage'
-import { mapReactions } from '@/utils/mapMessage'
+import { mapReactions } from '@/utils/mappers'
 import { patchMessageById, removeMessageById, REVOKED_PATCH } from './chatCache'
 import { chatKeys } from './queryKeys'
 

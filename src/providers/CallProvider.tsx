@@ -5,7 +5,7 @@ import { SOCKET_EMIT, SOCKET_EVENTS } from '@/constants/socketEvents'
 import { useSocket } from '@/hooks/useSocket'
 import { useSocketEvent } from '@/hooks/useSocketEvent'
 import type { ApiIncomingCall, CallEndReason, CallFailReason, CallPeer, CallSession } from '@/types/call'
-import { describeEndNotice, describeFailNotice } from '@/utils/describeCallNotice'
+import { describeEndNotice, describeFailNotice } from '@/utils/formatters'
 import { getErrorMessage } from '@/utils/getErrorMessage'
 import { CallContext } from './callContext'
 

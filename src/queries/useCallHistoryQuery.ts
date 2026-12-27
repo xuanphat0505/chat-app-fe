@@ -3,7 +3,7 @@ import { useCallback } from 'react'
 import { callApi } from '@/apis/callApi'
 import { useAuth } from '@/hooks/useAuth'
 import type { ApiCallRecord } from '@/types/call'
-import { mapCallRecord } from '@/utils/mapCallRecord'
+import { mapCallRecord } from '@/utils/mappers'
 import { chatKeys } from './queryKeys'
 
 // Tải lịch sử cuộc gọi, dữ liệu trong cache giữ dạng server trả về và được đổi sang góc nhìn của người dùng ở bước select

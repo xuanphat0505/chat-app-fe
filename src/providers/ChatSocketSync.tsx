@@ -11,8 +11,7 @@ import { patchMessageById, setBlockedByPeer, patchUserStatus, markSentMessagesRe
 import type { ApiStatus } from '@/types/auth'
 import type { ApiChatListUpdate, ApiChatUser } from '@/types/conversation'
 import type { ApiMessage } from '@/types/message'
-import { buildPreviewText } from '@/utils/mapConversation'
-import { mapMessage, mapReactions } from '@/utils/mapMessage'
+import { buildPreviewText, mapMessage, mapReactions } from '@/utils/mappers'
 
 // Tin nhắn đến qua socket: người gửi được populate đầy đủ
 type IncomingMessage = ApiMessage & { senderId: ApiChatUser; receiverId?: ApiChatUser; content?: string | null }

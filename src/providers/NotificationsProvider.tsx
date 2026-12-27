@@ -6,7 +6,7 @@ import { SOCKET_EVENTS } from '@/constants/socketEvents'
 import { useSocketEvent } from '@/hooks/useSocketEvent'
 import type { AppNotification } from '@/types/notification'
 import { getErrorMessage } from '@/utils/getErrorMessage'
-import { mapNotification } from '@/utils/mapNotification'
+import { mapNotification } from '@/utils/mappers'
 import { NotificationsContext } from './notificationsContext'
 
 interface SenderPayload {
