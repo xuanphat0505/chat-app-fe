@@ -28,6 +28,11 @@ const SELECTABLE_API_STATUS: Partial<Record<UserStatus, ApiStatus>> = {
 // Tên người gửi thông báo khi server không gửi thông tin người gửi
 const UNKNOWN_SENDER = 'Hệ thống'
 
+// Đổi trạng thái của server sang trạng thái hiển thị của giao diện
+export function toUserStatus(status: ApiStatus): UserStatus {
+  return STATUS_MAP[status]
+}
+
 // Đổi trạng thái giao diện sang giá trị gửi lên server, trả về undefined nếu không được tự chọn
 export function toApiStatus(status: UserStatus): ApiStatus | undefined {
   return SELECTABLE_API_STATUS[status]
@@ -41,6 +46,12 @@ export function mapApiUser(apiUser: Pick<ApiUser, '_id' | 'username' | 'avatar' 
     avatarUrl: apiUser.avatar,
     status: apiUser.status ? STATUS_MAP[apiUser.status] : 'online',
   }
+}
+
+// Chuyển chính người dùng đang đăng nhập: trạng thái lấy từ lựa chọn của mình (kể cả Ẩn) chứ không phải điều bạn bè nhìn thấy, tài khoản chưa có lựa chọn thì dùng trạng thái thường
+export function mapMyUser(apiUser: Pick<ApiUser, '_id' | 'username' | 'avatar' | 'status' | 'presencePreference'>): User {
+  const user = mapApiUser(apiUser)
+  return apiUser.presencePreference ? { ...user, status: STATUS_MAP[apiUser.presencePreference] } : user
 }
 
 // Chuyển người dùng từ API sang hồ sơ đầy đủ dùng ở panel Profile

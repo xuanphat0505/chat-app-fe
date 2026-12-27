@@ -15,6 +15,12 @@ const STATUS_LABEL: Record<UserStatus, string> = {
   offline: 'Ngoại tuyến',
 }
 
+// Mô tả ngắn hiện dưới tên trạng thái trong menu chọn
+const STATUS_HINT: Partial<Record<UserStatus, string>> = {
+  away: 'Không đổ chuông, không hiện thông báo',
+  invisible: 'Bạn bè thấy bạn ngoại tuyến',
+}
+
 const STATUS_COLOR: Record<UserStatus, string> = {
   online: 'bg-success',
   away: 'bg-warning',
@@ -44,7 +50,12 @@ function StatusLabel({ status }: { status: UserStatus }) {
 export function StatusSelect({ status, onChange }: StatusSelectProps) {
   const items = SELECTABLE_STATUSES.map((value) => ({
     key: value,
-    label: <StatusLabel status={value} />,
+    label: (
+      <div>
+        <StatusLabel status={value} />
+        {STATUS_HINT[value] && <p className="pl-4.5 text-xs text-text">{STATUS_HINT[value]}</p>}
+      </div>
+    ),
     onClick: () => onChange(value),
   }))
 

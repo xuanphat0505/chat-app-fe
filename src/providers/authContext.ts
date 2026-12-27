@@ -11,6 +11,7 @@ export interface AuthContextValue {
   logout: () => Promise<void>
   updateUser: (apiUser: ApiUser) => void
   changeStatus: (status: UserStatus) => Promise<void>
+  syncStatus: (status: UserStatus) => void
 }
 
 export const AuthContext = createContext<AuthContextValue | null>(null)
