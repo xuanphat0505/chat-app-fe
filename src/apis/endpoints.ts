@@ -20,6 +20,11 @@ export const ENDPOINTS = {
     resetPassword: "/auth/reset-password",
     changePassword: "/auth/changePassword",
   },
+  session: {
+    list: "/auth/sessions",
+    remove: (sessionId: string) => `/auth/sessions/${sessionId}`,
+    logoutAll: "/auth/logout-all",
+  },
   notification: {
     list: "/notifications",
     readAll: "/notifications/read",

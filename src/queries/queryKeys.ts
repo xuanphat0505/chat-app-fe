@@ -8,4 +8,5 @@ export const chatKeys = {
   contacts: ['contacts'] as const,
   peer: (peerId: string) => ['peer', peerId] as const,
   callHistory: ['callHistory'] as const,
+  sessions: ['sessions'] as const,
 }

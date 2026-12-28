@@ -54,6 +54,47 @@ export function formatRelativeTime(isoDate: string): string {
   return date.toLocaleDateString('vi-VN')
 }
 
+// Đoán tên trình duyệt và hệ điều hành từ chuỗi user agent, ví dụ "Chrome trên Windows"; không nhận ra thì ghi "Thiết bị không xác định"
+export function describeDevice(userAgent: string): string {
+  const browser = [
+    ['Edg/', 'Edge'],
+    ['OPR/', 'Opera'],
+    ['Firefox/', 'Firefox'],
+    ['Chrome/', 'Chrome'],
+    ['Safari/', 'Safari'],
+  ].find(([marker]) => userAgent.includes(marker))?.[1]
+  const system = [
+    ['Windows', 'Windows'],
+    ['Android', 'Android'],
+    ['iPhone', 'iPhone'],
+    ['iPad', 'iPad'],
+    ['Mac OS', 'macOS'],
+    ['Linux', 'Linux'],
+  ].find(([marker]) => userAgent.includes(marker))?.[1]
+  if (browser && system) return `${browser} trên ${system}`
+  return browser ?? system ?? 'Thiết bị không xác định'
+}
+
+// Thiết bị di động (điện thoại, máy tính bảng) hay không, đoán từ user agent
+export function isMobileDevice(userAgent: string): boolean {
+  return /Android|iPhone|iPad|Mobile/i.test(userAgent)
+}
+
+// Một phiên dùng trong vòng bao lâu thì coi là đang hoạt động
+const ACTIVE_WINDOW = 5 * MINUTE
+
+// Mô tả hoạt động của một thiết bị: thiết bị này, đang hoạt động, hoặc lần dùng cuối
+export function describeSessionActivity(lastUsedAt: string, isCurrent: boolean): string {
+  if (isCurrent) return 'Thiết bị này'
+  const isActive = Date.now() - new Date(lastUsedAt).getTime() < ACTIVE_WINDOW
+  return isActive ? 'Đang hoạt động' : formatRelativeTime(lastUsedAt)
+}
+
+// Địa chỉ nội bộ của chính máy này (IPv4, IPv6), không có ý nghĩa với người dùng nên không hiển thị
+export function isLoopbackIp(ip: string): boolean {
+  return ip === '::1' || ip === '127.0.0.1' || ip === '::ffff:127.0.0.1'
+}
+
 // Lấy tối đa hai chữ cái đầu của tên để làm avatar chữ
 export function getInitials(name: string): string {
   const words = name.trim().split(/\s+/).filter(Boolean)
