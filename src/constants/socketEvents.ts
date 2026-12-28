@@ -21,6 +21,7 @@ export const SOCKET_EVENTS = {
   answerCall: 'answerCall',
   callEnded: 'callEnded',
   callFailed: 'callFailed',
+  sessionRevoked: 'sessionRevoked',
 } as const
 
 // Tên các sự kiện client gửi lên server

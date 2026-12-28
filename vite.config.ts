@@ -9,7 +9,7 @@ export default defineConfig({
   server: {
     allowedHosts: [".ngrok-free.app", ".ngrok-free.dev"],
     proxy: {
-      "/api": "http://localhost:5000",
+      "/api": { target: "http://localhost:5000", changeOrigin: false },
       "/socket.io": { target: "http://localhost:5000", ws: true },
     },
   },

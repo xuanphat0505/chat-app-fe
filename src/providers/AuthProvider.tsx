@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { message } from 'antd'
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { authApi } from '@/apis/authApi'
 import { userApi } from '@/apis/userApi'
 import { refreshAccessToken, setAccessToken, setUnauthorizedHandler } from '@/apis/client'
@@ -84,13 +85,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await authApi.register(payload)
   }, [])
 
-  // Đăng xuất: báo server xóa cookie, lỗi mạng cũng không chặn việc xóa phiên ở client
+  // Đang tự đăng xuất, để bỏ qua thông báo phiên bị thu hồi do chính lần đăng xuất này gây ra
+  const isLoggingOutRef = useRef(false)
+
+  // Đăng xuất: báo server thu hồi phiên, lỗi mạng cũng không chặn việc xóa phiên ở client
   const logout = useCallback(async () => {
+    isLoggingOutRef.current = true
     try {
       await authApi.logout()
     } finally {
       clearSession()
+      isLoggingOutRef.current = false
     }
+  }, [clearSession])
+
+  // Phiên đã bị server thu hồi (đăng xuất từ thiết bị khác, đổi mật khẩu...): báo người dùng và xóa phiên ở client mà không gọi lại server
+  const expireSession = useCallback(() => {
+    if (isLoggingOutRef.current || !readStoredUser()) return
+    message.warning('Phiên đăng nhập đã kết thúc, vui lòng đăng nhập lại')
+    clearSession()
   }, [clearSession])
 
   // Đổi trạng thái: cập nhật giao diện ngay, gọi server sau và hoàn lại trạng thái cũ nếu thất bại
@@ -124,8 +137,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const updateUser = useCallback((apiUser: ApiUser) => saveUser(mapMyUser(apiUser)), [saveUser])
 
   const value = useMemo(
-    () => ({ user, isInitializing, login, verifyOtp, register, logout, updateUser, changeStatus, syncStatus }),
-    [user, isInitializing, login, verifyOtp, register, logout, updateUser, changeStatus, syncStatus],
+    () => ({ user, isInitializing, login, verifyOtp, register, logout, expireSession, updateUser, changeStatus, syncStatus }),
+    [user, isInitializing, login, verifyOtp, register, logout, expireSession, updateUser, changeStatus, syncStatus],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

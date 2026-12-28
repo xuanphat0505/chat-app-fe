@@ -9,6 +9,7 @@ export interface AuthContextValue {
   verifyOtp: (email: string, otp: string) => Promise<void>
   register: (payload: RegisterPayload) => Promise<void>
   logout: () => Promise<void>
+  expireSession: () => void
   updateUser: (apiUser: ApiUser) => void
   changeStatus: (status: UserStatus) => Promise<void>
   syncStatus: (status: UserStatus) => void
