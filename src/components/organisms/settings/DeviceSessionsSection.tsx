@@ -5,7 +5,13 @@ import { SectionHeader } from '@/components/molecules'
 import { useLogoutOthersMutation, useRevokeSessionMutation } from '@/queries/useSessionMutations'
 import { useSessionsQuery } from '@/queries/useSessionsQuery'
 import type { LoginSession } from '@/types/session'
-import { describeDevice, describeSessionActivity, isLoopbackIp, isMobileDevice } from '@/utils/formatters'
+import {
+  describeDevice,
+  describeLocation,
+  describeSessionActivity,
+  isLoopbackIp,
+  isMobileDevice,
+} from '@/utils/formatters'
 import { cn } from '@/utils/cn'
 import { getErrorMessage } from '@/utils/getErrorMessage'
 
@@ -15,7 +21,7 @@ function SessionRow({ session }: { session: LoginSession }) {
   const Icon = isMobileDevice(session.userAgent) ? Smartphone : Monitor
   const activity = describeSessionActivity(session.lastUsedAt, session.isCurrent)
   const isActive = session.isCurrent || activity === 'Đang hoạt động'
-  const showIp = session.ipAddress && !isLoopbackIp(session.ipAddress)
+  const place = describeLocation(session.city, session.countryCode) || (isLoopbackIp(session.ipAddress) ? '' : session.ipAddress)
 
   return (
     <div className="flex items-center gap-3">
@@ -23,12 +29,12 @@ function SessionRow({ session }: { session: LoginSession }) {
         <Icon className="size-5" />
       </div>
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-medium text-emphasis">{describeDevice(session.userAgent)}</p>
-        <p className="flex items-center gap-1.5 truncate text-xs text-text">
+        <p className="text-sm font-medium text-emphasis">{describeDevice(session.userAgent)}</p>
+        <p className="flex items-center gap-1.5 text-xs text-text">
           <span className={cn('size-2 shrink-0 rounded-full', isActive ? 'bg-success' : 'bg-offline')} />
           {activity}
-          {showIp && ` · ${session.ipAddress}`}
         </p>
+        {place && <p className="break-words text-xs text-text">{place}</p>}
       </div>
       {!session.isCurrent && (
         <Button size="sm" variant="outline" loading={revoke.isPending} onClick={() => revoke.mutate(session.id)}>

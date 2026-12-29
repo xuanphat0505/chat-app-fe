@@ -3,6 +3,8 @@ export interface LoginSession {
   id: string
   userAgent: string
   ipAddress: string
+  city?: string
+  countryCode?: string
   createdAt: string
   lastUsedAt: string
   isCurrent: boolean

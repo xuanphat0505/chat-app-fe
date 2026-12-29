@@ -95,6 +95,22 @@ export function isLoopbackIp(ip: string): boolean {
   return ip === '::1' || ip === '127.0.0.1' || ip === '::ffff:127.0.0.1'
 }
 
+// Bộ đổi mã quốc gia sang tên tiếng Việt, tạo một lần dùng lại
+const regionNames = new Intl.DisplayNames(['vi'], { type: 'region' })
+
+// Ghép thành phố và tên quốc gia thành "Hanoi, Việt Nam"; thiếu phần nào bỏ phần đó, không có gì thì trả chuỗi rỗng
+export function describeLocation(city?: string, countryCode?: string): string {
+  let country = ''
+  if (countryCode) {
+    try {
+      country = regionNames.of(countryCode) ?? ''
+    } catch {
+      country = ''
+    }
+  }
+  return [city, country].filter(Boolean).join(', ')
+}
+
 // Lấy tối đa hai chữ cái đầu của tên để làm avatar chữ
 export function getInitials(name: string): string {
   const words = name.trim().split(/\s+/).filter(Boolean)
