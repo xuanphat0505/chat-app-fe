@@ -53,6 +53,7 @@ export const ENDPOINTS = {
   user: {
     me: "/user/me",
     changeStatus: "/user/change",
+    privacy: "/user/privacy",
     updateInfo: "/user/update/info",
     updateAvatar: "/user/update/avatar",
     regenerateCode: "/user/code/regenerate",

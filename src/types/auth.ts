@@ -1,3 +1,5 @@
+import type { PrivacySettings } from './privacy'
+
 // Trạng thái hiện diện do server quy định
 export type ApiStatus = 'available' | 'busy' | 'invisible' | 'offline'
 
@@ -14,6 +16,8 @@ export interface ApiUser {
   status?: ApiStatus
   // Lựa chọn hiện diện của chính mình (kể cả Ẩn), chỉ có trong hồ sơ của chính mình
   presencePreference?: Exclude<ApiStatus, 'offline'>
+  // Quyền riêng tư của chính mình, chỉ có trong hồ sơ của chính mình
+  privacy?: PrivacySettings
 }
 
 // Dữ liệu chỉnh sửa hồ sơ gửi lên server
