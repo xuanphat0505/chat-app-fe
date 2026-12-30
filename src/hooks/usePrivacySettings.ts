@@ -1,30 +1,18 @@
-import { useCallback, useState } from 'react'
-import { STORAGE_KEYS } from '@/constants/app'
+import { useCallback, useMemo } from 'react'
+import { DEFAULT_PRIVACY } from '@/constants/app'
+import { useMeQuery } from '@/queries/useMeQuery'
+import { useUpdatePrivacyMutation } from '@/queries/useUpdatePrivacyMutation'
 import type { PrivacySettings } from '@/types/privacy'
 
-const DEFAULT_PRIVACY: PrivacySettings = { showReadReceipts: true, showOnlineStatus: true, showLastSeen: true }
-
-// Đọc tùy chọn đã lưu, thiếu trường nào thì dùng giá trị mặc định của trường đó
-function readPrivacy(): PrivacySettings {
-  try {
-    return { ...DEFAULT_PRIVACY, ...JSON.parse(localStorage.getItem(STORAGE_KEYS.privacy) ?? '{}') }
-  } catch {
-    return DEFAULT_PRIVACY
-  }
-}
-
-// Tùy chọn quyền riêng tư; hiện mới lưu ở trình duyệt, chưa gửi lên server nên chưa có tác dụng với người khác
+// Tùy chọn quyền riêng tư của chính mình: đọc từ hồ sơ trên server (cache dùng chung) nên giống nhau trên mọi thiết bị, đổi thì gửi lên server và cập nhật giao diện ngay
 export function usePrivacySettings() {
-  const [settings, setSettings] = useState<PrivacySettings>(readPrivacy)
+  const { data: me } = useMeQuery()
+  const { mutate } = useUpdatePrivacyMutation()
 
-  // Đổi một tùy chọn rồi lưu lại
-  const updateSetting = useCallback((key: keyof PrivacySettings, value: boolean) => {
-    setSettings((current) => {
-      const next = { ...current, [key]: value }
-      localStorage.setItem(STORAGE_KEYS.privacy, JSON.stringify(next))
-      return next
-    })
-  }, [])
+  const settings = useMemo<PrivacySettings>(() => ({ ...DEFAULT_PRIVACY, ...me?.privacy }), [me?.privacy])
+
+  // Đổi một tùy chọn
+  const updateSetting = useCallback((key: keyof PrivacySettings, value: boolean) => mutate({ [key]: value }), [mutate])
 
   return { settings, updateSetting }
 }

@@ -1,6 +1,7 @@
 import type { ApiStatus, ApiUser, UpdateInfoPayload } from '@/types/auth'
 import type { ApiChatInfo } from '@/types/chatInfo'
 import type { ApiSearchedUser } from '@/types/contact'
+import type { PrivacySettings } from '@/types/privacy'
 import { apiClient } from './client'
 import { ENDPOINTS } from './endpoints'
 
@@ -14,7 +15,13 @@ export const userApi = {
   // Đổi trạng thái hiện diện của người đang đăng nhập
   async changeStatus(status: ApiStatus) {
     await apiClient.put(ENDPOINTS.user.changeStatus, null, { params: { status } })
-  },  // Cập nhật tên, địa điểm và slogan, trả về hồ sơ mới
+  },
+  // Cập nhật từng khóa quyền riêng tư, trả về quyền riêng tư đầy đủ sau khi lưu
+  async updatePrivacy(patch: Partial<PrivacySettings>) {
+    const { data } = await apiClient.put<{ success: boolean; data: PrivacySettings }>(ENDPOINTS.user.privacy, patch)
+    return data.data
+  },
+  // Cập nhật tên, địa điểm và slogan, trả về hồ sơ mới
   async updateInfo(payload: UpdateInfoPayload) {
     const { data } = await apiClient.put<{ success: boolean; data: ApiUser }>(ENDPOINTS.user.updateInfo, payload)
     return data.data

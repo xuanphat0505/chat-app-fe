@@ -1,5 +1,10 @@
+import type { PrivacySettings } from '@/types/privacy'
+
 // Tên hiển thị tạm của ứng dụng, sẽ đổi khi chốt tên sản phẩm
 export const APP_NAME = 'Chat'
+
+// Quyền riêng tư mặc định, khớp với mặc định của server (bật hết)
+export const DEFAULT_PRIVACY: PrivacySettings = { showReadReceipts: true, showOnlineStatus: true, showLastSeen: true }
 
 // Khóa lưu trong localStorage
 export const STORAGE_KEYS = {

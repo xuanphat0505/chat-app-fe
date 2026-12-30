@@ -43,10 +43,10 @@ interface PrivacyOption {
   description: string
 }
 
+// Chưa có mục "Lần cuối hoạt động" vì server chưa ghi nhận thời điểm này nên công tắc sẽ không điều khiển gì
 const PRIVACY_OPTIONS: PrivacyOption[] = [
-  { key: 'showOnlineStatus', title: 'Trạng thái hoạt động', description: 'Cho mọi người thấy khi bạn đang online' },
-  { key: 'showLastSeen', title: 'Lần cuối hoạt động', description: 'Cho mọi người thấy lần cuối bạn online' },
-  { key: 'showReadReceipts', title: 'Xác nhận đã đọc', description: 'Cho người khác biết bạn đã đọc tin nhắn' },
+  { key: 'showOnlineStatus', title: 'Trạng thái hoạt động', description: 'Cho bạn bè thấy khi bạn đang online; tắt thì bạn luôn hiện ngoại tuyến với họ' },
+  { key: 'showReadReceipts', title: 'Xác nhận đã đọc', description: 'Cho người khác biết bạn đã đọc tin nhắn; tắt thì bạn cũng không thấy xác nhận đã đọc của họ' },
 ]
 
 // Nội dung mục quyền riêng tư: các công tắc về thông tin hiển thị với người khác và danh sách người đã chặn

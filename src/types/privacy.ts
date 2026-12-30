@@ -7,3 +7,6 @@ export interface PrivacySettings {
   // Cho người khác thấy lần cuối mình online
   showLastSeen: boolean
 }
+
+// Danh sách khóa hợp lệ của PrivacySettings
+export const PRIVACY_KEYS = ['showReadReceipts', 'showOnlineStatus', 'showLastSeen'] as const satisfies readonly (keyof PrivacySettings)[]
