@@ -37,7 +37,7 @@ function InfoSection({ title, isEmpty, emptyText, children }: { title: string; i
 export function ChatInfoPanel({ open, peer, info, isLoading, error, pinned, isBlockedByMe, isBlockToggling, onToggleBlock, onJumpToMessage, onClose }: ChatInfoPanelProps) {
   // Chọn phần ảnh và tệp theo trạng thái tải
   const renderShared = () => {
-    if (isLoading) return <p className="text-sm text-text">Đang tải...</p>
+    if (isLoading) return <p className="text-sm text-text">Đang tải</p>
     if (error) return <p className="text-sm text-danger">{getErrorMessage(error)}</p>
     return (
       <>

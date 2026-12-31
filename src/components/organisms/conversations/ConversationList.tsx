@@ -27,7 +27,7 @@ export function ConversationList({ conversations, isLoading = false, error, acti
 
   // Chọn thông báo trống phù hợp khi chưa có dòng nào để hiển thị
   const renderEmpty = () => {
-    if (isLoading) return <p className="px-6 text-sm text-text">Đang tải...</p>
+    if (isLoading) return <p className="px-6 text-sm text-text">Đang tải</p>
     if (error) return <p className="px-6 text-sm text-danger">{error}</p>
     if (filtered.length === 0) {
       return <p className="px-6 text-sm text-text">{query ? 'Không tìm thấy hội thoại nào.' : 'Chưa có cuộc trò chuyện nào. Chọn một liên hệ trong danh bạ để bắt đầu.'}</p>
@@ -42,7 +42,7 @@ export function ConversationList({ conversations, isLoading = false, error, acti
         <IconButton size="sm" variant="soft" label="Cuộc trò chuyện mới" icon={<Plus className="size-4" />} onClick={onAdd} />
       </header>
       <div className="px-6 pb-6">
-        <SearchInput placeholder="Tìm kiếm..." aria-label="Tìm kiếm hội thoại" value={query} onChange={(event) => setQuery(event.target.value)} />
+        <SearchInput placeholder="Tìm kiếm" aria-label="Tìm kiếm hội thoại" value={query} onChange={(event) => setQuery(event.target.value)} />
       </div>
       <div className="flex-1 overflow-y-auto">
         {filtered.length > 0 && (

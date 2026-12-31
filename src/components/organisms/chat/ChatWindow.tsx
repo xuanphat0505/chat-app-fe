@@ -72,7 +72,7 @@ export function ChatWindow({ peer, currentUser }: ChatWindowProps) {
 
   // Chọn nội dung vùng tin nhắn: đang tải, lỗi hoặc danh sách
   const renderBody = () => {
-    if (history.isPending) return <p className="flex flex-1 items-center justify-center text-sm text-text">Đang tải tin nhắn...</p>
+    if (history.isPending) return <p className="flex flex-1 items-center justify-center text-sm text-text">Đang tải tin nhắn</p>
     if (history.isError) return <p className="flex flex-1 items-center justify-center px-6 text-sm text-danger">{getErrorMessage(history.error)}</p>
     return (
       <MessageList

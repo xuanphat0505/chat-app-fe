@@ -34,7 +34,7 @@ export function CallWindow({ session, onEnd }: CallWindowProps) {
       ) : (
         <CallStage
           peer={peer}
-          status={phase === 'calling' ? 'Đang gọi...' : 'Đang kết nối...'}
+          status={phase === 'calling' ? 'Đang gọi' : 'Đang kết nối'}
           controls={<CallControlButton icon={<PhoneOff className="size-5" />} label={phase === 'calling' ? 'Hủy cuộc gọi' : 'Kết thúc cuộc gọi'} variant="danger" onClick={onEnd} />}
         />
       )}

@@ -84,7 +84,7 @@ export function PreviewPage() {
 
       <Section title="Input, Checkbox, Divider">
         <div className="flex w-full max-w-sm flex-col gap-3">
-          <Input placeholder="Nhập nội dung..." />
+          <Input placeholder="Nhập nội dung" />
           <Input placeholder="Giá trị không hợp lệ" invalid />
           <Checkbox label="Remember me" />
           <Divider label="Sign in with" />
@@ -99,7 +99,7 @@ export function PreviewPage() {
       <Section title="Molecules: nhóm danh sách">
         <div className="w-72 rounded-md bg-panel py-4">
           <div className="px-6 pb-3">
-            <SearchInput placeholder="Tìm kiếm..." />
+            <SearchInput placeholder="Tìm kiếm" />
           </div>
           <div className="px-6 py-2">
             <SectionHeader title="Tin nhắn trực tiếp" onAdd={() => {}} />

@@ -45,7 +45,7 @@ export function ChatSearchPanel({ peer, currentUserId, onSelect, onClose }: Chat
   const renderResults = () => {
     if (!keyword) return null
     if (search.isError) return <p className="px-4 py-3 text-sm text-danger">{getErrorMessage(search.error)}</p>
-    if (isWaiting && !search.data) return <p className="px-4 py-3 text-sm text-text">Đang tìm...</p>
+    if (isWaiting && !search.data) return <p className="px-4 py-3 text-sm text-text">Đang tìm</p>
     if (search.data?.length === 0) return <p className="px-4 py-3 text-sm text-text">Không tìm thấy tin nhắn nào.</p>
     return (
       <ul className="max-h-64 overflow-y-auto">

@@ -31,7 +31,7 @@ export function CallRoomView({ peer, isVideo, onEnd }: CallRoomViewProps) {
       <CallStage
         peer={peer}
         isPeerMuted={isPeerMuted}
-        status={hasPeerJoined ? formatDuration(seconds) : 'Đang kết nối...'}
+        status={hasPeerJoined ? formatDuration(seconds) : 'Đang kết nối'}
         remoteVideo={remoteTrack && <VideoTrack trackRef={remoteTrack} className="size-full object-contain" />}
         localVideo={localTrack && <VideoTrack trackRef={localTrack} className="size-full -scale-x-100 object-cover" />}
         controls={<CallControls isVideo={isVideo} onEnd={onEnd} />}

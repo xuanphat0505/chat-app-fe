@@ -27,7 +27,7 @@ interface MessageBubbleProps {
 
 // Dòng trạng thái của tin chưa gửi xong: đang gửi hoặc lỗi kèm nút gửi lại
 function LocalStatus({ status, progress, onRetry }: { status: 'sending' | 'failed'; progress?: number; onRetry?: () => void }) {
-  if (status === 'sending') return <span>{progress === undefined ? 'Đang gửi...' : `Đang gửi ${progress}%`}</span>
+  if (status === 'sending') return <span>{progress === undefined ? 'Đang gửi' : `Đang gửi ${progress}%`}</span>
   return (
     <span className="flex items-center gap-2 text-danger">
       Gửi lỗi

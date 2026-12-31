@@ -72,7 +72,7 @@ export function MessageList({ messages, currentUser, peer, hasMore = false, isLo
 
   return (
     <div ref={containerRef} onScroll={handleScroll} style={backgroundStyle} className="flex flex-1 flex-col gap-6 overflow-y-auto px-6 py-6">
-      {isLoadingMore && <p className="text-center text-xs text-text">Đang tải tin cũ...</p>}
+      {isLoadingMore && <p className="text-center text-xs text-text">Đang tải tin cũ</p>}
       {groupMessagesByDay(messages).map((group) => (
         <div key={group.dayKey} className="flex flex-col gap-3">
           <DateSeparator label={formatDayLabel(group.entries[0].message.createdAt)} />

@@ -39,7 +39,7 @@ export function EmojiPicker({ onPick, disabled = false }: EmojiPickerProps) {
         className="mx-3 mt-3 rounded-sm border border-line bg-body px-3 py-1.5 text-sm text-emphasis outline-none focus:border-primary"
       />
       <FrimousseEmojiPicker.Viewport className="relative mt-2 flex-1 outline-none">
-        <FrimousseEmojiPicker.Loading className="absolute inset-0 flex items-center justify-center text-sm text-text">Đang tải emoji...</FrimousseEmojiPicker.Loading>
+        <FrimousseEmojiPicker.Loading className="absolute inset-0 flex items-center justify-center text-sm text-text">Đang tải emoji</FrimousseEmojiPicker.Loading>
         <FrimousseEmojiPicker.Empty className="absolute inset-0 flex items-center justify-center text-sm text-text">Không tìm thấy emoji.</FrimousseEmojiPicker.Empty>
         <FrimousseEmojiPicker.List className="select-none pb-2" components={LIST_COMPONENTS} />
       </FrimousseEmojiPicker.Viewport>

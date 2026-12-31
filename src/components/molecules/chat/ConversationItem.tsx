@@ -36,7 +36,7 @@ export function ConversationItem({ name, avatarUrl, status, preview, time, unrea
         </span>
         <span className="flex items-center justify-between gap-2">
           {isTyping ? (
-            <span className={cn('animate-pulse truncate text-xs', active ? 'text-white' : 'text-primary')}>Đang soạn tin...</span>
+            <span className={cn('animate-pulse truncate text-xs', active ? 'text-white' : 'text-primary')}>Đang soạn tin</span>
           ) : (
             <span className={cn('truncate text-xs', active ? 'text-white/80' : hasUnread ? 'font-semibold text-emphasis' : 'text-text')}>{preview}</span>
           )}

@@ -62,7 +62,7 @@ export function AddBySearch() {
 
   return (
     <div className="flex flex-col gap-3">
-      <SearchInput placeholder="Tìm theo tên..." aria-label="Tìm người dùng theo tên" value={keyword} onChange={(event) => setKeyword(event.target.value)} />
+      <SearchInput placeholder="Tìm theo tên" aria-label="Tìm người dùng theo tên" value={keyword} onChange={(event) => setKeyword(event.target.value)} />
       <div className="max-h-72 min-h-24 overflow-y-auto">{renderResults()}</div>
     </div>
   )

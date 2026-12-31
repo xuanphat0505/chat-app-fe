@@ -64,7 +64,7 @@ export function MessageComposer({ onSend, onTyping, disabled = false, lockedReas
         <EmojiPicker onPick={handleEmojiPick} disabled={disabled} />
         <Input
           variant="filled"
-          placeholder="Nhập tin nhắn..."
+          placeholder="Nhập tin nhắn"
           aria-label="Nhập tin nhắn"
           value={text}
           disabled={disabled}
