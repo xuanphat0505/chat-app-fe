@@ -53,7 +53,7 @@ export function ChatInfoPanel({ open, peer, info, isLoading, error, pinned, isBl
         <InfoSection title="Tệp đã chia sẻ" isEmpty={!info?.files.length} emptyText="Chưa có tệp nào.">
           <div className="flex flex-col gap-2">
             {info?.files.map((file) => (
-              <AttachmentCard key={file.key} fileName={file.name} fileSize={`${file.sizeMB} MB`} onDownload={() => window.open(file.url, '_blank', 'noopener,noreferrer')} />
+              <AttachmentCard key={file.key} fileName={file.name} fileSize={`${file.sizeMB} MB`} url={file.url} onDownload={() => window.open(file.url, '_blank', 'noopener,noreferrer')} />
             ))}
           </div>
         </InfoSection>

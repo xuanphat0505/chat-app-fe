@@ -37,7 +37,7 @@ export interface ChatBackgroundOption {
   style: CSSProperties
 }
 
-const PATTERN_SIZE = '200px'
+const PATTERN_SIZE = '400px'
 
 // Tạo hình nền lặp lại từ một ảnh họa tiết
 function pattern(image: string): CSSProperties {

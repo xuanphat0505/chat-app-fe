@@ -1,4 +1,5 @@
-import { ArrowLeft, EllipsisVertical, Info, Phone, Search, Video } from 'lucide-react'
+import { Dropdown, type MenuProps } from 'antd'
+import { ArrowLeft, Ban, EllipsisVertical, Info, Phone, Search, ShieldCheck, Video } from 'lucide-react'
 import { IconButton } from '@/components/atoms'
 import { AvatarWithStatus } from '@/components/molecules'
 import { STATUS_TEXT } from '@/constants/status'
@@ -10,6 +11,8 @@ interface ChatTopbarProps {
   onVideoCall?: () => void
   onSearch?: () => void
   onInfo?: () => void
+  onToggleBlock?: () => void
+  isBlockedByMe?: boolean
   // Nút quay lại danh sách, chỉ hiện trên màn hình nhỏ
   onBack?: () => void
 }
@@ -17,7 +20,17 @@ interface ChatTopbarProps {
 const ICON_CLASS = 'size-5'
 
 // Thanh trên cùng của khung chat: thông tin người đối thoại và các nút hành động
-export function ChatTopbar({ peer, onVoiceCall, onVideoCall, onSearch, onInfo, onBack }: ChatTopbarProps) {
+export function ChatTopbar({ peer, onVoiceCall, onVideoCall, onSearch, onInfo, onToggleBlock, isBlockedByMe = false, onBack }: ChatTopbarProps) {
+  // Menu thả xuống chỉ chứa thao tác chưa có nút riêng trên thanh
+  const menuItems: MenuProps['items'] = [
+    {
+      key: 'block',
+      label: isBlockedByMe ? 'Bỏ chặn' : 'Chặn',
+      icon: isBlockedByMe ? <ShieldCheck className="size-4" /> : <Ban className="size-4" />,
+      onClick: onToggleBlock,
+    },
+  ]
+
   return (
     <header className="flex items-center gap-3 border-b border-line bg-body/80 px-6 py-4 backdrop-blur-sm">
       {onBack && <IconButton label="Quay lại" icon={<ArrowLeft className={ICON_CLASS} />} onClick={onBack} className="md:hidden" />}
@@ -31,7 +44,9 @@ export function ChatTopbar({ peer, onVoiceCall, onVideoCall, onSearch, onInfo, o
         <IconButton label="Gọi thoại" icon={<Phone className={ICON_CLASS} />} onClick={onVoiceCall} />
         <IconButton label="Gọi video" icon={<Video className={ICON_CLASS} />} onClick={onVideoCall} />
         <IconButton label="Thông tin" icon={<Info className={ICON_CLASS} />} onClick={onInfo} />
-        <IconButton label="Thêm tùy chọn" icon={<EllipsisVertical className={ICON_CLASS} />} />
+        <Dropdown trigger={['click']} placement="bottomRight" menu={{ items: menuItems }}>
+          <IconButton label="Thêm tùy chọn" icon={<EllipsisVertical className={ICON_CLASS} />} />
+        </Dropdown>
       </div>
     </header>
   )

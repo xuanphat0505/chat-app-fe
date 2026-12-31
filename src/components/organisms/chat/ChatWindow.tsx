@@ -90,7 +90,7 @@ export function ChatWindow({ peer, currentUser }: ChatWindowProps) {
 
   return (
     <div className="flex h-full flex-col">
-      <ChatTopbar peer={peer} onVoiceCall={() => startCall(peer, false)} onVideoCall={() => startCall(peer, true)} onSearch={() => setIsSearching((value) => !value)} onInfo={handleOpenInfo} onBack={() => openConversation(null)} />
+      <ChatTopbar peer={peer} onVoiceCall={() => startCall(peer, false)} onVideoCall={() => startCall(peer, true)} onSearch={() => setIsSearching((value) => !value)} onInfo={handleOpenInfo} onToggleBlock={() => toggleBlock.mutate()} isBlockedByMe={isBlockedByMe} onBack={() => openConversation(null)} />
       {isSearching && <ChatSearchPanel peer={peer} currentUserId={currentUser.id} onSelect={jumpToMessage} onClose={() => setIsSearching(false)} />}
       <PinnedBar items={pinnedItems} onJump={jumpToMessage} onUnpin={(messageId) => pinned.forEach((item) => item.id === messageId && actions.togglePin(item))} />
       {renderBody()}

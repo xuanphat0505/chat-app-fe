@@ -7,7 +7,7 @@ function Attachments({ message }: { message: Message }) {
   return (
     <div className="flex flex-col gap-2">
       {message.files.map((file, index) => (
-        <AttachmentCard key={`${file.name}-${index}`} fileName={file.name} fileSize={`${file.sizeMB} MB`} onDownload={() => file.url && window.open(file.url, '_blank', 'noopener,noreferrer')} />
+        <AttachmentCard key={`${file.name}-${index}`} fileName={file.name} fileSize={`${file.sizeMB} MB`} url={file.url} onDownload={() => file.url && window.open(file.url, '_blank', 'noopener,noreferrer')} />
       ))}
     </div>
   )
