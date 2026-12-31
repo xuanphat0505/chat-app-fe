@@ -3,10 +3,14 @@ export interface MessageFile {
   url: string
   name: string
   sizeMB: number
-  kind: 'image' | 'file'
+  kind: 'image' | 'file' | 'audio'
+  // Thời lượng tin thoại tính bằng giây, chỉ có ở tệp âm thanh
+  durationSec?: number
+  // Các cột sóng âm 0 đến 100 để vẽ hình sóng, tin cũ không có thì dùng sóng mặc định
+  waveform?: number[]
 }
 
-export type MessageKind = 'text' | 'image' | 'file' | 'call'
+export type MessageKind = 'text' | 'image' | 'file' | 'audio' | 'call'
 
 // Cảm xúc một người đã thả vào tin nhắn
 export interface MessageReaction {
@@ -38,6 +42,9 @@ export interface Message {
 export interface PendingAttachment {
   file: File
   previewUrl?: string
+  // Thời lượng giây của bản ghi âm do client đếm, chỉ có ở tin thoại
+  durationSec?: number
+  waveform?: number[]
 }
 
 // Một trang lịch sử tin nhắn, đã đổi sang kiểu giao diện, tin sắp xếp từ cũ đến mới
@@ -53,7 +60,7 @@ export interface ApiMessage {
   senderId: { _id: string }
   type: MessageKind
   content?: string | null
-  files?: { originalName: string; fileUrl: string; type: 'image' | 'file'; sizeMB: number }[]
+  files?: { originalName: string; fileUrl: string; type: 'image' | 'file' | 'audio'; sizeMB: number; durationSec?: number; waveform?: number[] }[]
   callData?: { isVideo: boolean; status: 'missed' | 'ended'; duration: number }
   isRead?: boolean
   isRevoked?: boolean

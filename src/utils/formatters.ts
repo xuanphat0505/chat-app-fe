@@ -144,6 +144,7 @@ export function describeFailNotice(reason: CallFailReason): string {
 export function describeMessage(message: Message): string {
   if (message.text) return message.text
   if (message.kind === 'image') return 'Hình ảnh'
+  if (message.kind === 'audio') return 'Tin nhắn thoại'
   if (message.kind === 'file') return 'Tệp đính kèm'
   return 'Tin nhắn'
 }

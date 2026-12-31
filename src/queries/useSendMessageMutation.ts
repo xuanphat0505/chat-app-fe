@@ -12,11 +12,21 @@ interface SendVariables {
   text: string
   files: File[]
   previewUrls: (string | undefined)[]
+  durationSec?: number
+  waveform?: number[]
 }
 
-// Dựng tin tạm hiển thị ngay khi đang gửi, tệp dùng link xem trước tạm; giống server: toàn ảnh là tin ảnh, ngược lại là tin tệp
-function buildTempMessage({ tempId, text, files, previewUrls }: SendVariables, senderId: string): Message {
-  const kind = files.length === 0 ? 'text' : files.every((file) => file.type.startsWith('image/')) ? 'image' : 'file'
+// Phân loại một tệp theo mimetype giống server
+function getFileKind(file: File): 'image' | 'audio' | 'file' {
+  if (file.type.startsWith('image/')) return 'image'
+  if (file.type.startsWith('audio/')) return 'audio'
+  return 'file'
+}
+
+// Dựng tin tạm hiển thị ngay khi đang gửi, tệp dùng link xem trước tạm; giống server: toàn ảnh là tin ảnh, toàn âm thanh là tin thoại, ngược lại là tin tệp
+function buildTempMessage({ tempId, text, files, previewUrls, durationSec, waveform }: SendVariables, senderId: string): Message {
+  const kinds = files.map(getFileKind)
+  const kind = files.length === 0 ? 'text' : kinds.every((item) => item === 'image') ? 'image' : kinds.every((item) => item === 'audio') ? 'audio' : 'file'
   return {
     id: tempId,
     senderId,
@@ -26,7 +36,9 @@ function buildTempMessage({ tempId, text, files, previewUrls }: SendVariables, s
       url: previewUrls[index] ?? '',
       name: file.name,
       sizeMB: Number((file.size / (1024 * 1024)).toFixed(2)),
-      kind: file.type.startsWith('image/') ? 'image' : 'file',
+      kind: kinds[index],
+      durationSec: kinds[index] === 'audio' && files.length === 1 ? durationSec : undefined,
+      waveform: kinds[index] === 'audio' && files.length === 1 ? waveform : undefined,
     })),
     createdAt: new Date().toISOString(),
     isRead: false,
@@ -44,8 +56,8 @@ export function useSendMessageMutation(peerId: string) {
   const myId = useAuth().user?.id
 
   const mutation = useMutation({
-    mutationFn: ({ peerId: targetId, tempId, text, files }: SendVariables) =>
-      messageApi.send(targetId, { text, files }, (percent) => patchMessage(queryClient, targetId, tempId, { uploadProgress: percent })),
+    mutationFn: ({ peerId: targetId, tempId, text, files, durationSec, waveform }: SendVariables) =>
+      messageApi.send(targetId, { text, files, durationSec, waveform }, (percent) => patchMessage(queryClient, targetId, tempId, { uploadProgress: percent })),
     onMutate: (variables) => upsertMessage(queryClient, variables.peerId, buildTempMessage(variables, myId ?? '')),
     onSuccess: (sent, { peerId: targetId, tempId, previewUrls }) => {
       replaceMessage(queryClient, targetId, tempId, mapMessage(sent))
@@ -63,6 +75,8 @@ export function useSendMessageMutation(peerId: string) {
       text,
       files: attachments.map((item) => item.file),
       previewUrls: attachments.map((item) => item.previewUrl),
+      durationSec: attachments.find((item) => item.durationSec !== undefined)?.durationSec,
+      waveform: attachments.find((item) => item.waveform)?.waveform,
     })
 
   // Gửi lại tin lỗi, dùng lại id tạm, tệp gốc và link xem trước nên tin cũ được thay chứ không bị nhân đôi
@@ -73,6 +87,8 @@ export function useSendMessageMutation(peerId: string) {
       text: message.text ?? '',
       files: message.localFiles ?? [],
       previewUrls: message.files.map((file) => file.url || undefined),
+      durationSec: message.files.find((file) => file.durationSec !== undefined)?.durationSec,
+      waveform: message.files.find((file) => file.waveform)?.waveform,
     })
 
   return { send, retry }

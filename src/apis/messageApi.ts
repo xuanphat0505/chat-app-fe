@@ -7,9 +7,11 @@ import { ENDPOINTS } from './endpoints'
 export const MESSAGES_PAGE_SIZE = 30
 
 // Đóng gói văn bản và tệp thành multipart, các tệp dùng chung field files như server mong đợi
-function buildFormData({ text, files }: { text: string; files: File[] }) {
+function buildFormData({ text, files, durationSec, waveform }: { text: string; files: File[]; durationSec?: number; waveform?: number[] }) {
   const form = new FormData()
   if (text) form.append('content', text)
+  if (durationSec !== undefined) form.append('durationSec', String(durationSec))
+  if (waveform?.length) form.append('waveform', JSON.stringify(waveform))
   files.forEach((file) => form.append('files', file))
   return form
 }
@@ -54,7 +56,7 @@ export const messageApi = {
     await apiClient.post(ENDPOINTS.message.hideForSelf(messageId))
   },
   // Gửi tin nhắn gồm văn bản và/hoặc tệp, có tệp thì gửi dạng multipart và báo tiến trình tải lên theo phần trăm
-  async send(peerId: string, payload: { text: string; files: File[] }, onProgress?: (percent: number) => void) {
+  async send(peerId: string, payload: { text: string; files: File[]; durationSec?: number; waveform?: number[] }, onProgress?: (percent: number) => void) {
     const body = payload.files.length > 0 ? buildFormData(payload) : { content: payload.text }
     const { data } = await apiClient.post<{ success: boolean; data: ApiMessage }>(ENDPOINTS.message.send(peerId), body, {
       onUploadProgress: (event) => event.progress !== undefined && onProgress?.(Math.round(event.progress * 100)),
