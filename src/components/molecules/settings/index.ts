@@ -1,3 +1,5 @@
 export { AccordionItem } from './AccordionItem'
+export { PasswordConfirmModal } from './PasswordConfirmModal'
+export { ProtectionMeter } from './ProtectionMeter'
 export { SettingRow } from './SettingRow'
 export { SwatchButton } from './SwatchButton'

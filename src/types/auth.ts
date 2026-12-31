@@ -18,6 +18,10 @@ export interface ApiUser {
   presencePreference?: Exclude<ApiStatus, 'offline'>
   // Quyền riêng tư của chính mình, chỉ có trong hồ sơ của chính mình
   privacy?: PrivacySettings
+  // Các tùy chọn bảo mật của chính mình, chỉ có trong hồ sơ của chính mình
+  is2FAEnabled?: boolean
+  isDeviceVerificationEnabled?: boolean
+  isLoginAlertEnabled?: boolean
 }
 
 // Dữ liệu chỉnh sửa hồ sơ gửi lên server
@@ -41,7 +45,8 @@ export interface RegisterPayload {
 }
 
 export interface CheckOtpPayload {
-  email: string
+  // Token do bước đăng nhập đúng mật khẩu cấp, bắt buộc để nhập mã OTP
+  challengeToken: string
   otp: string
   deviceId: string
 }
@@ -64,8 +69,9 @@ export interface LoginResponse {
   message: string
   requires2FA?: boolean
   email?: string
+  challengeToken?: string
   data?: ApiUser & { accessToken: string }
 }
 
 // Kết quả đăng nhập mà giao diện cần biết
-export type LoginResult = { requires2FA: true; email: string } | { requires2FA: false }
+export type LoginResult = { requires2FA: true; email: string; challengeToken: string } | { requires2FA: false }

@@ -12,8 +12,13 @@ interface ChangePasswordValues {
   confirmPassword: string
 }
 
+interface ChangePasswordFormProps {
+  // Gọi sau khi đổi mật khẩu thành công, để hộp thoại chứa form tự đóng
+  onDone?: () => void
+}
+
 // Biểu mẫu đổi mật khẩu cho người đang đăng nhập, thành công thì xóa trắng các ô nhập
-export function ChangePasswordForm() {
+export function ChangePasswordForm({ onDone }: ChangePasswordFormProps) {
   const [form] = Form.useForm<ChangePasswordValues>()
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
@@ -26,6 +31,7 @@ export function ChangePasswordForm() {
       await authApi.changePassword({ oldPassword, newPassword })
       message.success('Đổi mật khẩu thành công')
       form.resetFields()
+      onDone?.()
     } catch (err) {
       setError(getErrorMessage(err))
     } finally {
@@ -38,7 +44,7 @@ export function ChangePasswordForm() {
       {error && <Alert type="error" showIcon className="mb-4" title={error} />}
       <Form<ChangePasswordValues> form={form} layout="vertical" requiredMark={false} onFinish={handleFinish}>
         <Form.Item name="oldPassword" label="Mật khẩu hiện tại" rules={[{ required: true, message: 'Vui lòng nhập mật khẩu hiện tại' }]}>
-          <PasswordInput placeholder="Nhập mật khẩu hiện tại" autoComplete="current-password" />
+          <PasswordInput autoComplete="current-password" />
         </Form.Item>
         <Form.Item
           name="newPassword"
@@ -48,7 +54,7 @@ export function ChangePasswordForm() {
             { min: MIN_PASSWORD_LENGTH, message: `Mật khẩu tối thiểu ${MIN_PASSWORD_LENGTH} ký tự` },
           ]}
         >
-          <PasswordInput placeholder="Nhập mật khẩu mới" autoComplete="new-password" />
+          <PasswordInput autoComplete="new-password" />
         </Form.Item>
         <Form.Item
           name="confirmPassword"
@@ -62,7 +68,7 @@ export function ChangePasswordForm() {
             }),
           ]}
         >
-          <PasswordInput placeholder="Nhập lại mật khẩu mới" autoComplete="new-password" />
+          <PasswordInput autoComplete="new-password" />
         </Form.Item>
         <Button type="submit" fullWidth loading={loading}>
           Đổi mật khẩu

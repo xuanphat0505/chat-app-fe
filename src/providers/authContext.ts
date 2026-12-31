@@ -6,7 +6,7 @@ export interface AuthContextValue {
   user: User | null
   isInitializing: boolean
   login: (email: string, password: string) => Promise<LoginResult>
-  verifyOtp: (email: string, otp: string) => Promise<void>
+  verifyOtp: (challengeToken: string, otp: string) => Promise<void>
   register: (payload: RegisterPayload) => Promise<void>
   logout: () => Promise<void>
   expireSession: () => void

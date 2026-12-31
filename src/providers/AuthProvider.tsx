@@ -65,7 +65,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const login = useCallback(
     async (email: string, password: string): Promise<LoginResult> => {
       const response = await authApi.login({ email, password, deviceId: getDeviceId() })
-      if (response.requires2FA) return { requires2FA: true, email: response.email ?? email }
+      if (response.requires2FA) {
+        if (!response.challengeToken) throw new Error('Phản hồi đăng nhập không hợp lệ')
+        return { requires2FA: true, email: response.email ?? email, challengeToken: response.challengeToken }
+      }
       saveSession(response)
       return { requires2FA: false }
     },
@@ -74,8 +77,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   // Hoàn tất đăng nhập bằng mã OTP
   const verifyOtp = useCallback(
-    async (email: string, otp: string) => {
-      saveSession(await authApi.checkOtp({ email, otp, deviceId: getDeviceId() }))
+    async (challengeToken: string, otp: string) => {
+      saveSession(await authApi.checkOtp({ challengeToken, otp, deviceId: getDeviceId() }))
     },
     [saveSession],
   )
