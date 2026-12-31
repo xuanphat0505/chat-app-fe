@@ -77,10 +77,13 @@ export function mapCallRecord(record: ApiCallRecord, myId: string): CallRecord {
 
 // Đổi thông tin hội thoại từ API sang kiểu giao diện, tách ảnh và tệp thường
 export function mapChatInfo(info: ApiChatInfo): ChatInfo {
-  const shared = info.files.map((file, index) => ({
-    isImage: file.type === 'image',
-    file: { key: `${file.messageId}-${index}`, url: file.fileUrl, name: file.originalName, sizeMB: file.sizeMB },
-  }))
+  // Tin thoại có chỗ phát riêng trong khung chat nên không đưa vào danh sách tệp đã chia sẻ
+  const shared = info.files
+    .filter((file) => file.type !== 'audio')
+    .map((file, index) => ({
+      isImage: file.type === 'image',
+      file: { key: `${file.messageId}-${index}`, url: file.fileUrl, name: file.originalName, sizeMB: file.sizeMB },
+    }))
   return {
     isBlockedByReceiver: info.isBlockedByReceiver,
     images: shared.filter((item) => item.isImage).map((item) => item.file),
@@ -107,6 +110,7 @@ export function buildPreviewText(chat: Pick<ApiRecentChat, 'content' | 'type' | 
   if (chat.isRevoked) text = 'Tin nhắn đã thu hồi'
   else if (chat.type === 'image') text = '[Hình ảnh]'
   else if (chat.type === 'file') text = '[Tệp đính kèm]'
+  else if (chat.type === 'audio') text = '[Tin nhắn thoại]'
   else if (chat.type === 'call' && chat.callData) text = describeCall(chat.callData)
   return isMine ? `Bạn: ${text}` : text
 }
@@ -134,7 +138,7 @@ export function mapMessage(apiMessage: ApiMessage): Message {
     senderId: apiMessage.senderId._id,
     kind: apiMessage.type,
     text: apiMessage.content ?? undefined,
-    files: (apiMessage.files ?? []).map((file) => ({ url: file.fileUrl, name: file.originalName, sizeMB: file.sizeMB, kind: file.type })),
+    files: (apiMessage.files ?? []).map((file) => ({ url: file.fileUrl, name: file.originalName, sizeMB: file.sizeMB, kind: file.type, durationSec: file.durationSec, waveform: file.waveform })),
     call: apiMessage.callData && { isVideo: apiMessage.callData.isVideo, status: apiMessage.callData.status, durationSec: apiMessage.callData.duration },
     createdAt: apiMessage.createdAt,
     isRead: apiMessage.isRead ?? false,

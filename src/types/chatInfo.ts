@@ -4,7 +4,7 @@ import type { ApiUser } from './auth'
 export interface ApiSharedFile {
   originalName: string
   fileUrl: string
-  type: 'image' | 'file'
+  type: 'image' | 'file' | 'audio'
   sizeMB: number
   messageId: string
   createdAt: string

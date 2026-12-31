@@ -23,7 +23,7 @@ export interface ApiRecentChat {
   _id?: string
   senderId: ApiChatUser
   receiverId: ApiChatUser
-  type: 'text' | 'image' | 'file' | 'call'
+  type: 'text' | 'image' | 'file' | 'audio' | 'call'
   content: string | null
   files?: unknown[]
   callData?: { isVideo: boolean; status: 'missed' | 'ended' }
