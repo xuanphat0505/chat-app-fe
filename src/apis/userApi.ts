@@ -16,6 +16,14 @@ export const userApi = {
   async changeStatus(status: ApiStatus) {
     await apiClient.put(ENDPOINTS.user.changeStatus, null, { params: { status } })
   },
+  // Bật hoặc tắt xác minh thiết bị mới, tắt thì phải gửi kèm mật khẩu hiện tại
+  async setDeviceVerification(payload: { enable: boolean; password?: string }) {
+    await apiClient.post(ENDPOINTS.user.deviceVerification, payload)
+  },
+  // Bật hoặc tắt cảnh báo đăng nhập, tắt thì phải gửi kèm mật khẩu hiện tại
+  async setLoginAlert(payload: { enable: boolean; password?: string }) {
+    await apiClient.post(ENDPOINTS.user.loginAlert, payload)
+  },
   // Cập nhật từng khóa quyền riêng tư, trả về quyền riêng tư đầy đủ sau khi lưu
   async updatePrivacy(patch: Partial<PrivacySettings>) {
     const { data } = await apiClient.put<{ success: boolean; data: PrivacySettings }>(ENDPOINTS.user.privacy, patch)

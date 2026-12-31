@@ -19,6 +19,9 @@ export const ENDPOINTS = {
     forgotPassword: "/auth/forgot-password",
     resetPassword: "/auth/reset-password",
     changePassword: "/auth/changePassword",
+    enable2FA: "/auth/enable2FA",
+    verify2FA: "/auth/verify2FA",
+    disable2FA: "/auth/disable2FA",
   },
   session: {
     list: "/auth/sessions",
@@ -54,6 +57,8 @@ export const ENDPOINTS = {
     me: "/user/me",
     changeStatus: "/user/change",
     privacy: "/user/privacy",
+    deviceVerification: "/user/toggle-device-verification",
+    loginAlert: "/user/toggle-login-alert",
     updateInfo: "/user/update/info",
     updateAvatar: "/user/update/avatar",
     regenerateCode: "/user/code/regenerate",

@@ -38,13 +38,29 @@ export const authApi = {
     return data;
   },
 
-  // Gửi lại mã OTP tới email
-  async resendOtp(email: string) {
+  // Gửi lại mã OTP tới email, server trả thêm token xác minh mới để làm mới thời hạn
+  async resendOtp(challengeToken: string) {
     const { data } = await apiClient.post<{
       success: boolean;
       message: string;
-    }>(ENDPOINTS.auth.resendOtp, { email });
+      challengeToken: string;
+    }>(ENDPOINTS.auth.resendOtp, { challengeToken });
     return data;
+  },
+
+  // Gửi mã OTP tới email để bắt đầu bật 2FA
+  async enableTwoFactor() {
+    await apiClient.post(ENDPOINTS.auth.enable2FA);
+  },
+
+  // Xác nhận mã OTP để hoàn tất bật 2FA
+  async verifyTwoFactor(code: string) {
+    await apiClient.post(ENDPOINTS.auth.verify2FA, { code });
+  },
+
+  // Tắt 2FA, phải nhập lại mật khẩu hiện tại
+  async disableTwoFactor(password: string) {
+    await apiClient.post(ENDPOINTS.auth.disable2FA, { password });
   },
 
   // Gửi mã OTP đặt lại mật khẩu tới email, server luôn trả cùng một thông báo

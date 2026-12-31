@@ -7,13 +7,16 @@ import { getErrorMessage } from '@/utils/getErrorMessage'
 
 interface OtpFormProps {
   email: string
+  // Token do bước đăng nhập đúng mật khẩu cấp, được đổi mới mỗi lần gửi lại mã
+  challengeToken: string
   onVerified: () => void
   onBack: () => void
 }
 
 // Bước nhập mã OTP khi đăng nhập cần xác thực thêm, có nút gửi lại mã và quay lại
-export function OtpForm({ email, onVerified, onBack }: OtpFormProps) {
+export function OtpForm({ email, challengeToken: initialToken, onVerified, onBack }: OtpFormProps) {
   const { verifyOtp } = useAuth()
+  const [challengeToken, setChallengeToken] = useState(initialToken)
   const [error, setError] = useState<string | null>(null)
   const [info, setInfo] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
@@ -23,7 +26,7 @@ export function OtpForm({ email, onVerified, onBack }: OtpFormProps) {
     setLoading(true)
     setError(null)
     try {
-      await verifyOtp(email, otp)
+      await verifyOtp(challengeToken, otp)
       onVerified()
     } catch (err) {
       setError(getErrorMessage(err))
@@ -36,7 +39,8 @@ export function OtpForm({ email, onVerified, onBack }: OtpFormProps) {
   const handleResend = async () => {
     setError(null)
     try {
-      const { message } = await authApi.resendOtp(email)
+      const { message, challengeToken: nextToken } = await authApi.resendOtp(challengeToken)
+      setChallengeToken(nextToken)
       setInfo(message)
     } catch (err) {
       setError(getErrorMessage(err))

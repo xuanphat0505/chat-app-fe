@@ -20,7 +20,7 @@ export function LoginForm() {
   const navigate = useNavigate()
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
-  const [otpEmail, setOtpEmail] = useState<string | null>(null)
+  const [otpChallenge, setOtpChallenge] = useState<{ email: string; challengeToken: string } | null>(null)
 
   // Chuyển về trang chủ sau khi đăng nhập xong
   const goHome = () => navigate(ROUTES.home, { replace: true })
@@ -31,7 +31,7 @@ export function LoginForm() {
     setError(null)
     try {
       const result = await login(email, password)
-      if (result.requires2FA) setOtpEmail(result.email)
+      if (result.requires2FA) setOtpChallenge({ email: result.email, challengeToken: result.challengeToken })
       else goHome()
     } catch (err) {
       setError(getErrorMessage(err))
@@ -40,7 +40,7 @@ export function LoginForm() {
     }
   }
 
-  if (otpEmail) return <OtpForm email={otpEmail} onVerified={goHome} onBack={() => setOtpEmail(null)} />
+  if (otpChallenge) return <OtpForm {...otpChallenge} onVerified={goHome} onBack={() => setOtpChallenge(null)} />
 
   return (
     <>

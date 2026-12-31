@@ -61,7 +61,7 @@ export function DeviceSessionsSection() {
           <SessionRow key={session.id} session={session} />
         ))}
         {hasOthers && (
-          <Button variant="outline" fullWidth loading={logoutOthers.isPending} onClick={() => logoutOthers.mutate()}>
+          <Button variant="outline" className="self-start" loading={logoutOthers.isPending} onClick={() => logoutOthers.mutate()}>
             Đăng xuất các thiết bị khác
           </Button>
         )}
