@@ -1,4 +1,5 @@
 import { Alert, Form } from 'antd'
+import { isAxiosError } from 'axios'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Button, Checkbox, Input } from '@/components/atoms'
@@ -14,9 +15,19 @@ interface LoginValues {
   remember: boolean
 }
 
+// Đổi lỗi của đăng nhập Google sang câu tiếng Việt cho các trường hợp đã biết, còn lại dùng thông báo của server
+function getGoogleErrorMessage(error: unknown): string {
+  if (isAxiosError(error)) {
+    if (error.response?.status === 409) return 'Email này đã đăng ký bằng mật khẩu. Vui lòng đăng nhập bằng mật khẩu.'
+    if (error.response?.status === 503) return 'Đăng nhập bằng Google hiện chưa khả dụng'
+    if (error.response?.status === 401) return 'Không xác thực được tài khoản Google, vui lòng thử lại'
+  }
+  return getErrorMessage(error)
+}
+
 // Biểu mẫu đăng nhập: gọi API, hiện lỗi từ server, và chuyển sang bước nhập OTP khi server yêu cầu
 export function LoginForm() {
-  const { login } = useAuth()
+  const { login, loginWithGoogle } = useAuth()
   const navigate = useNavigate()
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
@@ -35,6 +46,22 @@ export function LoginForm() {
       else goHome()
     } catch (err) {
       setError(getErrorMessage(err))
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  // Nhận ID token từ nút Google rồi đăng nhập, bỏ qua khi một lần đăng nhập khác đang chạy
+  const handleGoogleToken = async (idToken: string) => {
+    if (loading) return
+    setLoading(true)
+    setError(null)
+    try {
+      const result = await loginWithGoogle(idToken)
+      if (result.requires2FA) setOtpChallenge({ email: result.email, challengeToken: result.challengeToken })
+      else goHome()
+    } catch (err) {
+      setError(getGoogleErrorMessage(err))
     } finally {
       setLoading(false)
     }
@@ -70,7 +97,7 @@ export function LoginForm() {
         <Button type="submit" fullWidth loading={loading}>
           Đăng nhập
         </Button>
-        <SocialLoginRow label="Đăng nhập với" />
+        <SocialLoginRow label="Hoặc" onGoogleToken={handleGoogleToken} />
       </Form>
     </>
   )

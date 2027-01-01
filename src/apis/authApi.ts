@@ -1,5 +1,6 @@
 import type {
   CheckOtpPayload,
+  GoogleLoginPayload,
   LoginPayload,
   LoginResponse,
   RegisterPayload,
@@ -24,6 +25,15 @@ export const authApi = {
   async login(payload: LoginPayload) {
     const { data } = await apiClient.post<LoginResponse>(
       ENDPOINTS.auth.login,
+      payload,
+    );
+    return data;
+  },
+
+  // Đăng nhập hoặc đăng ký bằng ID token của Google
+  async googleLogin(payload: GoogleLoginPayload) {
+    const { data } = await apiClient.post<LoginResponse>(
+      ENDPOINTS.auth.googleLogin,
       payload,
     );
     return data;

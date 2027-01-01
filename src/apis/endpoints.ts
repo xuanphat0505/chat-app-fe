@@ -12,6 +12,7 @@ export const ENDPOINTS = {
   auth: {
     register: "/auth/register",
     login: "/auth/login",
+    googleLogin: "/auth/social/google",
     checkOtp: "/auth/check-otp",
     resendOtp: "/auth/resend-otp",
     refreshToken: "/auth/refreshToken",
