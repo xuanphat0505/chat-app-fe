@@ -6,6 +6,7 @@ export interface AuthContextValue {
   user: User | null
   isInitializing: boolean
   login: (email: string, password: string) => Promise<LoginResult>
+  loginWithGoogle: (idToken: string) => Promise<LoginResult>
   verifyOtp: (challengeToken: string, otp: string) => Promise<void>
   register: (payload: RegisterPayload) => Promise<void>
   logout: () => Promise<void>

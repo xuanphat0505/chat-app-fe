@@ -38,6 +38,11 @@ export interface LoginPayload {
   deviceId?: string
 }
 
+export interface GoogleLoginPayload {
+  idToken: string
+  deviceId?: string
+}
+
 export interface RegisterPayload {
   email: string
   username: string

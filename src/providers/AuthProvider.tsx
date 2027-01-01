@@ -75,6 +75,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [saveSession],
   )
 
+  // Đăng nhập bằng ID token của Google, kết quả xử lý giống đăng nhập bằng mật khẩu
+  const loginWithGoogle = useCallback(
+    async (idToken: string): Promise<LoginResult> => {
+      const response = await authApi.googleLogin({ idToken, deviceId: getDeviceId() })
+      if (response.requires2FA) {
+        if (!response.challengeToken || !response.email) throw new Error('Phản hồi đăng nhập không hợp lệ')
+        return { requires2FA: true, email: response.email, challengeToken: response.challengeToken }
+      }
+      saveSession(response)
+      return { requires2FA: false }
+    },
+    [saveSession],
+  )
+
   // Hoàn tất đăng nhập bằng mã OTP
   const verifyOtp = useCallback(
     async (challengeToken: string, otp: string) => {
@@ -140,8 +154,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const updateUser = useCallback((apiUser: ApiUser) => saveUser(mapMyUser(apiUser)), [saveUser])
 
   const value = useMemo(
-    () => ({ user, isInitializing, login, verifyOtp, register, logout, expireSession, updateUser, changeStatus, syncStatus }),
-    [user, isInitializing, login, verifyOtp, register, logout, expireSession, updateUser, changeStatus, syncStatus],
+    () => ({ user, isInitializing, login, loginWithGoogle, verifyOtp, register, logout, expireSession, updateUser, changeStatus, syncStatus }),
+    [user, isInitializing, login, loginWithGoogle, verifyOtp, register, logout, expireSession, updateUser, changeStatus, syncStatus],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
